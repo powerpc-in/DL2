@@ -13,13 +13,68 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+
+function Resolve-MavenCommand {
+    param([string]$RequestedHome)
+
+    $candidates = @()
+    if ($RequestedHome) { $candidates += $RequestedHome }
+    if ($env:MAVEN_HOME) { $candidates += $env:MAVEN_HOME }
+
+    foreach ($candidate in $candidates) {
+        $cmd = Join-Path $candidate "bin\mvn.cmd"
+        if (Test-Path $cmd) { return $cmd }
+        $sh = Join-Path $candidate "bin\mvn"
+        if (Test-Path $sh) { return $sh }
+    }
+
+    $pathCommand = Get-Command mvn.cmd -ErrorAction SilentlyContinue
+    if (-not $pathCommand) { $pathCommand = Get-Command mvn -ErrorAction SilentlyContinue }
+    if ($pathCommand) { return $pathCommand.Source }
+
+    $localMaven = Get-ChildItem (Join-Path $repoRoot ".tools") -Directory -Filter "apache-maven-*" -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending |
+        Select-Object -First 1
+    if ($localMaven) {
+        $cmd = Join-Path $localMaven.FullName "bin\mvn.cmd"
+        if (Test-Path $cmd) { return $cmd }
+    }
+
+    throw "Maven was not found. Supply -MavenHome, set MAVEN_HOME, or put mvn/mvn.cmd on PATH."
+}
+
+function Resolve-JavaHome {
+    param([string]$RequestedHome)
+
+    $candidates = @()
+    if ($RequestedHome) { $candidates += $RequestedHome }
+    if ($env:JAVA_HOME) { $candidates += $env:JAVA_HOME }
+
+    foreach ($candidate in $candidates) {
+        if (Test-Path (Join-Path $candidate "bin\java.exe")) { return $candidate }
+        if (Test-Path (Join-Path $candidate "bin\java")) { return $candidate }
+    }
+
+    $javaCommand = Get-Command java.exe -ErrorAction SilentlyContinue
+    if (-not $javaCommand) { $javaCommand = Get-Command java -ErrorAction SilentlyContinue }
+    if ($javaCommand) {
+        $bin = Split-Path $javaCommand.Source -Parent
+        return Split-Path $bin -Parent
+    }
+
+    throw "Java was not found. Supply -JavaHome, set JAVA_HOME, or put java on PATH."
+}
+
 if (-not $Jar) { $Jar = Join-Path $repoRoot "release\v67.0.0\dataloader-67.0.0.jar" }
 if (-not (Test-Path $Jar)) {
     throw "Salesforce Data Loader JAR not found: $Jar. Place the official v67.0.0 release JAR there."
 }
 if (-not $MavenRepo) { $MavenRepo = Join-Path $repoRoot "work\.m2repo" }
-if (-not $MavenHome) { $MavenHome = if ($env:MAVEN_HOME) { $env:MAVEN_HOME } else { Join-Path $repoRoot ".tools\apache-maven-3.9.11" } }
-if (-not $JavaHome) { $JavaHome = if ($env:JAVA_HOME) { $env:JAVA_HOME } else { Join-Path $repoRoot ".tools\jdk-17.0.21.1+2" } }
+
+$mvn = Resolve-MavenCommand -RequestedHome $MavenHome
+$resolvedJavaHome = Resolve-JavaHome -RequestedHome $JavaHome
+Write-Host "Using Maven: $mvn"
+Write-Host "Using Java:  $resolvedJavaHome"
 
 $targetJar = Join-Path $MavenRepo "com\force\dataloader\67.0.0\dataloader-67.0.0.jar"
 if (Test-Path $targetJar) {
@@ -27,9 +82,12 @@ if (Test-Path $targetJar) {
     exit 0
 }
 
-$env:JAVA_HOME = $JavaHome
-$env:Path = (Join-Path $JavaHome "bin") + ";" + (Join-Path $MavenHome "bin") + ";" + $env:Path
-$mvn = Join-Path $MavenHome "bin\mvn.cmd"
+$env:JAVA_HOME = $resolvedJavaHome
+$env:Path = (Join-Path $resolvedJavaHome "bin") + ";" + (Split-Path $mvn -Parent) + ";" + $env:Path
+$tmp = Join-Path $repoRoot "work\tmp"
+New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+$env:TMP = $tmp
+$env:TEMP = $tmp
 
 & $mvn -B -ntp install:install-file `
     "-Dfile=$Jar" `
