@@ -1,0 +1,36 @@
+DL2 R1 — build and test record
+==============================
+Date: 2026-12-08
+JDK: Temurin 17.0.21.1+2
+Maven: 3.9.11
+PostgreSQL: 18.6 (workspace-local, trust auth, port 55432)
+
+Commands and actual results
+---------------------------
+1) Build script with real PostgreSQL:
+   tools/build/Build-Platform.ps1 -MavenRepo work/.m2repo
+   Result: BUILD SUCCESS
+   Reactor tests: 21 passed, 0 failed, 0 errors, 0 skipped
+
+2) JDBC module:
+   mvn -B -ntp -pl dl2-jdbc -am test
+   Result: BUILD SUCCESS
+   Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+   Includes PostgresLegacyReaderTest (actual DB).
+
+3) CLI:
+   DatabaseToCsvCommand --batch-size 2 ...
+   Result: exit 0
+   Connection successful: PostgreSQL 18.6 (812 ms)
+   Rows written: 3
+   CSV rows verified: 3 data rows.
+
+4) Upstream preservation:
+   git diff --name-only vendor/v67.0.0..main -- upstream
+   Result: 0 files.
+
+Evidence:
+  artifacts/verification/rdbms-build.log
+  artifacts/verification/rdbms-full-build.log
+  artifacts/verification/accounts-from-pg.csv
+  artifacts/verification/rdbms-first-slice.txt
