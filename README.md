@@ -1,7 +1,7 @@
 # DL2 — Salesforce Data Loader Extension and Data Migration Platform
 
 **Repository:** `powerpc-in/DL2` (private)  
-**Status:** Milestone 1 foundation  
+**Status:** Internal-use RDBMS extension; PostgreSQL SELECT source working  
 **Classic product:** Salesforce Data Loader v67.0.0  
 **Source baseline:** tag `v67.0.0`, commit `6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a`  
 **License:** BSD-3-Clause (see `LICENSE` and `NOTICE`)
@@ -10,14 +10,18 @@
 
 ## 1. What DL2 is
 
-DL2 is a separate data-migration workspace built alongside the existing Salesforce Data Loader desktop application.
+DL2 is an internal team tool built alongside the existing Salesforce Data Loader desktop application.
 
-The product has two launch experiences:
+The current priority is narrow:
 
-1. **DL2 Data Loader (Classic)** — the original Salesforce Data Loader application and operations, preserved as an independent subsystem.
-2. **DL2 Migration Studio** — a separate workspace for database connectors, schema browsing, SQL, migration projects, field mapping, dependency-aware execution, checkpoints, recovery, monitoring, and audit.
+1. **Preserve the classic Data Loader** and all existing CSV/Salesforce operations.
+2. **Add practical RDBMS source and destination support** using JDBC and the existing Data Loader DAO/process architecture.
 
-Milestone 1 establishes the repository, architecture, Windows deployment prototype, and regression baseline. It does **not** implement migration features.
+Milestone 1 established the repository and Windows foundation. The first RDBMS
+slice now connects to PostgreSQL, executes a SELECT through the existing
+`DatabaseReader`, and writes results through the existing `CSVFileWriter`.
+Commercial installer, sharing, orchestration, and UI work is deliberately
+deferred. See [`docs/12-internal-rdbms-reassessment.md`](docs/12-internal-rdbms-reassessment.md).
 
 ---
 
@@ -105,16 +109,35 @@ The shared installation is read-only for standard users. The launcher supplies a
 
 ## 6. Build and test
 
-Prerequisites: JDK 17, Maven 3.9+, Windows x64 for the deployment prototype.
+Prerequisites: JDK 17, Maven 3.9+, and the official Salesforce Data Loader
+v67.0.0 JAR at `release/v67.0.0/dataloader-67.0.0.jar`.
 
 ```powershell
-# DL2 sidecar modules
+# Installs com.force:dataloader:67.0.0 from the release JAR if needed
+tools/build/Build-Platform.ps1
+
+# Or manually
+tools/build/Install-UpstreamArtifact.ps1
 cd platform
 mvn clean verify
-
-# Upstream baseline (assessment copy)
-# See baseline/v67.0.0/README.md for the recorded commands and known failures.
 ```
+
+### First RDBMS slice
+
+```powershell
+$env:DL2_DB_PASSWORD=''
+java -cp "<dl2-jdbc classes>;<dl2-common classes>;<dataloader jar>;<postgresql jar>" `
+  com.dl2.jdbc.cli.DatabaseToCsvCommand `
+  --url jdbc:postgresql://127.0.0.1:55432/dl2_demo `
+  --user dl2 `
+  --query "select id, external_id, name, annual_revenue, active from accounts order by id" `
+  --output accounts.csv
+```
+
+This uses the existing Data Loader `DatabaseReader` and `CSVFileWriter`. The
+CSV can then be used by the existing Data Loader insert/upsert operation. Direct
+database-to-Salesforce batch handoff is the next slice and requires a Salesforce
+sandbox.
 
 The upstream build and baseline evidence are recorded in [`baseline/v67.0.0/`](baseline/v67.0.0/). The original suite is **not green as found**; failures are triaged in [`docs/05-regression-baseline-and-test-strategy.md`](docs/05-regression-baseline-and-test-strategy.md).
 

@@ -1,0 +1,4 @@
+"id","external_id","name","annual_revenue","active"
+"1","A-1001","Acme Industrial","1250000.50","true"
+"2","A-1002","Beta Logistics","890000.00","true"
+"3","A-1003","Gamma Health","430000.25","false"

@@ -1,9 +1,14 @@
 # DL2 Data Migration Platform — Documentation Index
 
-**Assessment status:** Approved for Milestone 1  
-**Date:** 2026-12-08  
-**Source baseline:** Salesforce Data Loader v67.0.0, commit `6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a`  
+**Current direction:** Internal-use RDBMS extension of Salesforce Data Loader (see doc 12)  
+**Foundation:** Salesforce Data Loader v67.0.0, commit `6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a`  
 **Production source modified:** No
+
+> Documents 00–11 capture the original foundation and commercial-grade assessment.
+> Some enterprise priorities in those documents are now deliberately deferred.
+> [12 — Internal-use RDBMS reassessment](12-internal-rdbms-reassessment.md) is the
+> current product direction. The approved architecture and upstream protections
+> remain in force.
 
 ---
 
@@ -44,6 +49,10 @@
 
 12. **[11 — Milestone 1 report](11-milestone-1-report.md)**  
     Delivered scope, actual test evidence, open items, and the Milestone 2 boundary.
+
+13. **[12 — Internal-use RDBMS reassessment](12-internal-rdbms-reassessment.md)**  
+    Current internal-use scope, existing-vs-missing database capability matrix,
+    driver decisions, recommended sequence, and R1 evidence.
 
 ---
 

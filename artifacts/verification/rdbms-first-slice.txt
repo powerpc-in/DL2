@@ -1,0 +1,98 @@
+DL2 R1 — PostgreSQL JDBC SELECT source
+======================================
+Date: 2026-12-08
+Result: PASS for database connection, SELECT retrieval, existing DAO read,
+and existing CSV writer output.
+
+Environment
+-----------
+PostgreSQL: 18.6 (disposable workspace-local cluster, trust auth)
+Host/port: 127.0.0.1:55432
+Database: dl2_demo
+User: dl2
+JDBC driver: org.postgresql:postgresql:42.7.15 (BSD-2-Clause)
+JDK: Temurin 17.0.21.1+2
+Upstream artifact: official dataloader-67.0.0.jar
+
+Test data
+---------
+CREATE TABLE accounts (
+  id bigserial primary key,
+  external_id text not null unique,
+  name text not null,
+  annual_revenue numeric(14,2),
+  active boolean not null default true
+);
+
+3 rows:
+  A-1001 Acme Industrial 1250000.50 true
+  A-1002 Beta Logistics  890000.00 true
+  A-1003 Gamma Health    430000.25 false
+
+Automated test command
+----------------------
+$env:DL2_PG_URL='jdbc:postgresql://127.0.0.1:55432/dl2_demo'
+$env:DL2_PG_USER='dl2'
+$env:DL2_PG_PASSWORD=''
+mvn -B -ntp -pl dl2-jdbc -am test -Dmaven.repo.local=work/.m2repo
+
+Result: BUILD SUCCESS
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+Includes PostgresLegacyReaderTest against the real database.
+
+Full sidecar reactor command
+---------------------------
+tools/build/Build-Platform.ps1 -MavenRepo work/.m2repo
+Result: BUILD SUCCESS
+21 tests across the reactor, 0 failures/errors/skips
+Evidence: artifacts/verification/rdbms-full-build.log
+
+CLI command
+-----------
+java -cp "<dl2-jdbc classes>;<dl2-common classes>;<dataloader jar>;<postgresql jar>" \
+  com.dl2.jdbc.cli.DatabaseToCsvCommand \
+  --url jdbc:postgresql://127.0.0.1:55432/dl2_demo \
+  --user dl2 \
+  --query "select id, external_id, name, annual_revenue, active from accounts order by id" \
+  --output work/accounts-from-pg.csv \
+  --config-dir work/db-source-config \
+  --batch-size 2
+
+CLI result:
+  Connection successful: PostgreSQL 18.6 (812 ms)
+  Rows written: 3
+  Columns: id, external_id, name, annual_revenue, active
+  Exit: 0
+
+CSV output:
+  "id","external_id","name","annual_revenue","active"
+  "1","A-1001","Acme Industrial","1250000.50","true"
+  "2","A-1002","Beta Logistics","890000.00","true"
+  "3","A-1003","Gamma Health","430000.25","false"
+
+Implementation path
+-------------------
+1. JdbcConnectionTester opens a plain JDBC connection and validates it.
+2. LegacyDatabaseReader discovers result columns via ResultSetMetaData.
+3. DatabaseConfGenerator writes the same database-conf.xml format that
+   upstream Data Loader already expects.
+4. Upstream DatabaseReader reads in batches (batch size 2 in the test).
+5. Upstream CSVFileWriter writes the result CSV.
+6. The generated database-conf.xml (which briefly contains the password) is
+   deleted when the reader closes.
+7. No upstream source file was changed.
+
+Not proven
+----------
+- Direct database-to-Salesforce execution: no Salesforce org credentials.
+  The existing `databaseRead` batch path remains the next step (R2).
+- SQL Server: no SQL Server instance or driver installed here.
+- Snowflake: not attempted.
+- MySQL: not attempted; licensing decision open.
+
+Known limitations
+-----------------
+- The CLI loads rows into memory before writing in this first slice.
+- Basic query guard only; not a hardened SQL security boundary.
+- Password is passed via environment variable; generated XML is transient.
+- The CLI is a developer/internal tool, not a polished UI.
