@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Test;
 
 class JdbcModuleTest {
     @Test
-    void foundationHasNoConnectorImplementationYet() {
-        assertEquals("foundation-only", JdbcModule.status());
+    void exposesFirstPostgresqlSlice() {
+        assertEquals("postgresql-select-source", JdbcModule.status());
         assertEquals(4, JdbcModule.PLANNED_DIALECTS.size());
         assertFalse(JdbcModule.PLANNED_DIALECTS.contains("h2"));
     }

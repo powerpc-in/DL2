@@ -3,8 +3,8 @@ package com.dl2.jdbc;
 import java.util.List;
 
 /**
- * Milestone 1 module marker. Connector implementations are intentionally not
- * part of this milestone.
+ * DL2 JDBC module. The first internal slice implements PostgreSQL SELECT as a
+ * source through the existing Salesforce Data Loader DatabaseReader.
  */
 public final class JdbcModule {
     public static final String MODULE_NAME = "dl2-jdbc";
@@ -15,6 +15,6 @@ public final class JdbcModule {
     }
 
     public static String status() {
-        return "foundation-only";
+        return "postgresql-select-source";
     }
 }

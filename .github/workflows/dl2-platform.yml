@@ -19,6 +19,16 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+      - name: Fetch official Data Loader v67.0.0 release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path work,release\v67.0.0 | Out-Null
+          Invoke-WebRequest -Uri 'https://github.com/forcedotcom/dataloader/releases/download/v67.0.0/dataloader_v67.0.0.zip' -OutFile work\dl-v67.zip
+          Expand-Archive -Path work\dl-v67.zip -DestinationPath work\dl-v67 -Force
+          Copy-Item work\dl-v67\dataloader-67.0.0.jar release\v67.0.0\dataloader-67.0.0.jar
+      - name: Install upstream artifact into Maven local repository
+        shell: pwsh
+        run: tools/build/Install-UpstreamArtifact.ps1 -MavenRepo "$env:USERPROFILE\.m2\repository"
       - name: Build and test DL2 sidecar
         working-directory: platform
         run: mvn -B -ntp clean verify

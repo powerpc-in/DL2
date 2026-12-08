@@ -34,12 +34,17 @@ $env:Path = (Join-Path $JavaHome "bin") + ";" + (Join-Path $MavenHome "bin") + "
 $mvn = Join-Path $MavenHome "bin\mvn.cmd"
 if (-not (Test-Path $mvn)) { throw "Maven not found at $mvn" }
 
+if (-not $MavenRepo) {
+    $MavenRepo = Join-Path $repoRoot "work\.m2repo"
+}
+$upstreamJar = Join-Path $MavenRepo "com\force\dataloader\67.0.0\dataloader-67.0.0.jar"
+if (-not (Test-Path $upstreamJar)) {
+    & (Join-Path $PSScriptRoot "Install-UpstreamArtifact.ps1") -MavenRepo $MavenRepo -MavenHome $MavenHome -JavaHome $JavaHome
+}
+
 $mvnArgs = @("-B", "-ntp", "clean", "verify")
 if ($SkipTests) { $mvnArgs += "-DskipTests" }
-if ($MavenRepo) { $mvnArgs += "-Dmaven.repo.local=$MavenRepo" }
-elseif (Test-Path (Join-Path $repoRoot "work\.m2repo")) {
-    $mvnArgs += "-Dmaven.repo.local=" + (Join-Path $repoRoot "work\.m2repo")
-}
+$mvnArgs += "-Dmaven.repo.local=$MavenRepo"
 
 Push-Location $platform
 try {

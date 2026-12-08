@@ -17,6 +17,20 @@
       <artifactId>dl2-common</artifactId>
       <version>${project.version}</version>
     </dependency>
+    <!-- Existing Salesforce Data Loader DAO/CSV components. Installed locally
+         from the v67.0.0 release JAR by tools/build/Install-UpstreamArtifact.ps1. -->
+    <dependency>
+      <groupId>com.force</groupId>
+      <artifactId>dataloader</artifactId>
+      <version>67.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- BSD-2-Clause driver; local first-slice database. -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.15</version>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
