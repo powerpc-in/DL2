@@ -1,0 +1,8 @@
+# extract account mapping values for query from salesforce (left) and update to csv file (right)
+# salesforceFieldName=csvFieldName
+Oracle_Id__c=account_ext_id
+Phone=account_phone
+AnnualRevenue=account_annual_revenue
+AccountNumber__c=account_number
+Name=account_name
+Id=account_id
