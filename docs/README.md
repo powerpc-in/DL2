@@ -42,6 +42,9 @@
 11. **[10 — Windows multi-user validation plan](10-windows-multiuser-validation-plan.md)**  
     D4 test matrix, current M1 evidence, gaps, and sign-off criteria.
 
+12. **[11 — Milestone 1 report](11-milestone-1-report.md)**  
+    Delivered scope, actual test evidence, open items, and the Milestone 2 boundary.
+
 ---
 
 ## Bottom line
