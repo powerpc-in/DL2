@@ -1,0 +1,74 @@
+DL2 R3 — databaseRead to Salesforce execution path
+==================================================
+Date: 2026-12-08
+Starting main: 2b133a5e80ac743a33c353ae53e16886039d3fd3
+
+Objective
+---------
+Verify that a JDBC SELECT source is accepted by the existing Data Loader
+ProcessRunner/databaseRead path, with encrypted Salesforce credentials, and
+that the only remaining blocker for a live migration is a real Salesforce
+account.
+
+Database source
+---------------
+MariaDB Server 11.4.5-MariaDB
+Database: dl2_demo
+Table: accounts
+Rows: 3
+JDBC driver: MariaDB Connector/J 3.5.11
+
+Credential handling verified
+----------------------------
+- Salesforce password read from DL2_SFDC_PASSWORD.
+- Official Data Loader EncryptionAesUtil used with a key file.
+- process-conf.xml contained only the encrypted value and the key-file path.
+- SalesforceCredentialsTest passed encryption and decryption through the
+  official Data Loader utility.
+- Temporary database-conf.xml was deleted after the child process exited.
+- No plaintext Salesforce password appeared in the process config or logs.
+
+Execution path
+--------------
+Command used:
+  DatabaseToSalesforceCommand
+    --dialect mysql
+    --url jdbc:mariadb://127.0.0.1:3307/dl2_demo?useSsl=false
+    --db-user dl2
+    --query "select id, external_id, name from accounts order by id"
+    --entity Account
+    --operation upsert
+    --external-id-field External_Id__c
+    --sfdc-username dummy@example.com
+    --sfdc-endpoint https://127.0.0.1:9
+    --work-dir work/r3-endpoint-check
+
+Observed:
+  Database connection successful: MariaDB 11.4.5-MariaDB (749 ms)
+  Data Loader config directory created
+  ProcessRunner loaded process-conf.xml
+  Salesforce Data Loader banner displayed
+  Login attempted first to https://127.0.0.1:9, then the standard endpoint
+  Data Loader exit code: 3
+
+Exit code 3 is Data Loader's client/auth error. The child reached the existing
+Salesforce login step. This is evidence that the generated databaseRead process
+is executable and that the remaining failure is authentication, not XML shape
+or process wiring.
+
+Not proven
+----------
+- No real Salesforce credentials were available.
+- No records were created or updated.
+- No successful upsert, rejected-record, idempotency, mapping, date/decimal/null
+  conversion, or success/error-file result was observed.
+- Re-running an actual upsert was not possible.
+
+The generated database-conf.xml was removed. The encrypted process-conf.xml and
+logs remain only in the ignored work directory for diagnosis.
+
+Build results
+-------------
+JDBC module: 13 tests, 0 failures, 0 errors, 0 skipped
+Full reactor: 28 tests, 0 failures, 0 errors, 0 skipped
+PostgreSQL and MariaDB/MySQL integration tests passed locally.

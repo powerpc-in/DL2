@@ -4,7 +4,6 @@ import com.dl2.jdbc.JdbcConnectionProfile;
 import com.dl2.jdbc.JdbcConnectionTester;
 import com.dl2.jdbc.JdbcDialect;
 import com.dl2.jdbc.JdbcUrlBuilder;
-import com.dl2.jdbc.legacy.DataLoaderProcessConfigGenerator;
 import com.dl2.jdbc.legacy.LegacyDatabaseReader;
 import com.salesforce.dataloader.dao.csv.CSVFileWriter;
 import java.nio.file.Files;
@@ -92,16 +91,6 @@ public final class DatabaseToCsvCommand {
                     writer.close();
                 }
                 long elapsed = (System.nanoTime() - start) / 1_000_000L;
-                if (options.processConfigDir != null) {
-                    DataLoaderProcessConfigGenerator.FilesResult configs =
-                            DataLoaderProcessConfigGenerator.write(options.processConfigDir,
-                                    profile, options.query, source.columns(),
-                                    new DataLoaderProcessConfigGenerator.Target(
-                                            options.entity, options.operation, options.sfdcUsername,
-                                            options.mappingFile, options.sfdcEndpoint));
-                    System.out.println("Data Loader database config: " + configs.databaseConf());
-                    System.out.println("Data Loader process config:  " + configs.processConf());
-                }
                 System.out.println("Rows written: " + rowsWritten);
                 System.out.println("Columns: " + String.join(", ", source.columns()));
                 System.out.println("Output: " + options.output.toAbsolutePath());
@@ -123,8 +112,6 @@ public final class DatabaseToCsvCommand {
                        [--account <snowflake-account>] [--url <jdbc-url>]
                        [--driver <class>] [--password-env <name>] [--config-dir <path>]
                        [--batch-size <n>]
-                       [--process-config-dir <dir> --entity <name> --operation <op>
-                        --sfdc-username <user> [--mapping-file <sdl>] [--sfdc-endpoint <url>]]
                   --help                 Show this help
                 """);
     }
@@ -146,12 +133,6 @@ public final class DatabaseToCsvCommand {
         private Path output;
         private Path configDir;
         private int batchSize = 200;
-        private Path processConfigDir;
-        private String entity;
-        private String operation = "upsert";
-        private String sfdcUsername;
-        private String mappingFile;
-        private String sfdcEndpoint = "https://login.salesforce.com";
         private boolean help;
 
         static Options parse(String[] args) {
@@ -192,12 +173,6 @@ public final class DatabaseToCsvCommand {
                     case "--output" -> options.output = Path.of(value);
                     case "--config-dir" -> options.configDir = Path.of(value);
                     case "--batch-size" -> options.batchSize = Integer.parseInt(value);
-                    case "--process-config-dir" -> options.processConfigDir = Path.of(value);
-                    case "--entity" -> options.entity = value;
-                    case "--operation" -> options.operation = value;
-                    case "--sfdc-username" -> options.sfdcUsername = value;
-                    case "--mapping-file" -> options.mappingFile = value;
-                    case "--sfdc-endpoint" -> options.sfdcEndpoint = value;
                     default -> throw new IllegalArgumentException("Unknown option: " + name);
                 }
             }
@@ -215,10 +190,6 @@ public final class DatabaseToCsvCommand {
                         require(options.host, "--host");
                     }
                     require(options.database, "--database");
-                }
-                if (options.processConfigDir != null) {
-                    require(options.entity, "--entity");
-                    require(options.sfdcUsername, "--sfdc-username");
                 }
             }
             return options;
