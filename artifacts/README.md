@@ -31,4 +31,4 @@ The Salesforce source under `upstream/dataloader-67.0.0/` is unchanged and retai
 
 ## Sensitive data
 
-The logs were inspected for credentials and customer data before publication. They contain local build/test paths and test-fixture output. Do not add new logs without a secret scan and redaction review.
+The logs were inspected for credentials, tokens, and customer data before publication. Test-fixture encryption values (`Encrypted key`, `Encrypted message`, cleartext test strings, and decrypted test strings) were redacted with `[REDACTED]` before the final commit. The logs still contain local build/test paths and test-fixture output. Do not add new logs without a secret scan and redaction review.
