@@ -18,6 +18,9 @@
 | `feature/m1-repository-and-scaffold` (implementation) | `f1a52a83875429baca83751c574c0642d944d018` | M1 implementation and verification |
 | `feature/m1-repository-and-scaffold` (report) | `b398b9aaafbeb0354c12ffa185950555a919c400` | M1 report and documentation index |
 | `main` (M1 integration) | `b4f750b52703bb3af8dad3ae442a19adc885c2fe` | M1 merge commit |
+| `main` (documentation head at report publication) | `17ebf4613ca024f4838612cbe2aa45ddcb76b22b` | M1 report merge record |
+
+The complete 581-entry tree is recorded at `artifacts/repository-tree.txt`.
 
 Repository settings:
 
