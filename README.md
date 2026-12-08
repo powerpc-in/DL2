@@ -142,6 +142,8 @@ For a direct database-to-Salesforce migration through the existing
 ```powershell
 $env:DL2_DB_PASSWORD='<db-password>'
 $env:DL2_SFDC_PASSWORD='<salesforce-password>'
+# Optional; only when the login IP is not trusted:
+# $env:DL2_SFDC_SECURITY_TOKEN='<security-token>'
 $env:DL2_SFDC_KEY_FILE="$env:USERPROFILE\.dataloader\dataLoader.key"
 
 java -cp "<classpath>" com.dl2.jdbc.cli.DatabaseToSalesforceCommand `

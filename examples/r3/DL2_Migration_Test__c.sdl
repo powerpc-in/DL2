@@ -1,0 +1,7 @@
+# Data Loader mapping for DL2_Migration_Test__c
+# Source column aliases from the MariaDB query -> Salesforce field API names.
+EXTERNAL_ID__C=External_ID__c
+NAME=Name
+TEST_NAME__C=Test_Name__c
+TEST_AMOUNT__C=Test_Amount__c
+TEST_ACTIVE__C=Test_Active__c

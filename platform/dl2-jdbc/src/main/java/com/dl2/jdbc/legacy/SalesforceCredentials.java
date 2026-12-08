@@ -14,6 +14,7 @@ public final class SalesforceCredentials {
     public static final String DEFAULT_PASSWORD_ENV = "DL2_SFDC_PASSWORD";
     public static final String DEFAULT_USERNAME_ENV = "DL2_SFDC_USERNAME";
     public static final String DEFAULT_KEY_ENV = "DL2_SFDC_KEY_FILE";
+    public static final String DEFAULT_SECURITY_TOKEN_ENV = "DL2_SFDC_SECURITY_TOKEN";
 
     public record Encrypted(String username, String encryptedPassword, Path keyFile) {
     }
@@ -23,6 +24,13 @@ public final class SalesforceCredentials {
 
     public static Encrypted fromEnvironment(String usernameOverride, String passwordEnv,
                                             String keyFileOverride) throws GeneralSecurityException {
+        return fromEnvironment(usernameOverride, passwordEnv, keyFileOverride,
+                DEFAULT_SECURITY_TOKEN_ENV);
+    }
+
+    public static Encrypted fromEnvironment(String usernameOverride, String passwordEnv,
+                                            String keyFileOverride, String securityTokenEnv)
+            throws GeneralSecurityException {
         String username = usernameOverride;
         if (username == null || username.isBlank()) {
             username = System.getenv().getOrDefault(DEFAULT_USERNAME_ENV, "");
@@ -39,6 +47,9 @@ public final class SalesforceCredentials {
             throw new IllegalArgumentException(
                     "Salesforce password is not set in environment variable " + envName);
         }
+        String tokenEnv = securityTokenEnv == null || securityTokenEnv.isBlank()
+                ? DEFAULT_SECURITY_TOKEN_ENV : securityTokenEnv;
+        password = appendSecurityToken(password, System.getenv(tokenEnv));
 
         String keyPath = keyFileOverride;
         if (keyPath == null || keyPath.isBlank()) {
@@ -52,6 +63,17 @@ public final class SalesforceCredentials {
             keyFile = Path.of(keyPath);
         }
         return encrypt(username, password, keyFile);
+    }
+
+    /**
+     * Data Loader/Partner API expects the security token to be appended to the
+     * password when the login IP is not trusted.
+     */
+    static String appendSecurityToken(String password, String securityToken) {
+        if (securityToken == null || securityToken.isBlank()) {
+            return password;
+        }
+        return password + securityToken;
     }
 
     static Encrypted encrypt(String username, String password, Path keyFile)

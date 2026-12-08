@@ -87,7 +87,8 @@ public final class DatabaseToSalesforceCommand {
             }
 
             SalesforceCredentials.Encrypted sfdc = SalesforceCredentials.fromEnvironment(
-                    options.sfdcUsername, options.sfdcPasswordEnv, options.sfdcKeyFile);
+                    options.sfdcUsername, options.sfdcPasswordEnv, options.sfdcKeyFile,
+                    options.sfdcSecurityTokenEnv);
             DataLoaderProcessConfigGenerator.FilesResult configs =
                     DataLoaderProcessConfigGenerator.write(workDir, profile, options.query, columns,
                             new DataLoaderProcessConfigGenerator.Target(
@@ -168,6 +169,7 @@ public final class DatabaseToSalesforceCommand {
                   --mapping-file <file.sdl>           Data Loader mapping file
                   --sfdc-endpoint <url>               default: https://login.salesforce.com
                   --sfdc-password-env <name>          default: DL2_SFDC_PASSWORD
+                  --sfdc-security-token-env <name>    default: DL2_SFDC_SECURITY_TOKEN (optional)
                   --sfdc-key-file <path>              default: %USERPROFILE%/.dataloader/dataLoader.key
                   --db-password-env <name>            default: DL2_DB_PASSWORD
                   --work-dir <dir>                    config/status/temp output
@@ -197,6 +199,7 @@ public final class DatabaseToSalesforceCommand {
         private String mappingFile;
         private String sfdcUsername;
         private String sfdcPasswordEnv = SalesforceCredentials.DEFAULT_PASSWORD_ENV;
+        private String sfdcSecurityTokenEnv = SalesforceCredentials.DEFAULT_SECURITY_TOKEN_ENV;
         private String sfdcKeyFile;
         private String sfdcEndpoint = "https://login.salesforce.com";
         private Path workDir;
@@ -249,6 +252,7 @@ public final class DatabaseToSalesforceCommand {
                     case "--mapping-file" -> options.mappingFile = value;
                     case "--sfdc-username" -> options.sfdcUsername = value;
                     case "--sfdc-password-env" -> options.sfdcPasswordEnv = value;
+                    case "--sfdc-security-token-env" -> options.sfdcSecurityTokenEnv = value;
                     case "--sfdc-key-file" -> options.sfdcKeyFile = value;
                     case "--sfdc-endpoint" -> options.sfdcEndpoint = value;
                     case "--work-dir" -> options.workDir = Path.of(value);
