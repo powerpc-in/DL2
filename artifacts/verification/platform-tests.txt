@@ -1,0 +1,26 @@
+DL2 M1 platform test summary
+============================
+Date: 2026-12-08
+Command:
+  tools/build/Build-Platform.ps1 -MavenRepo work/.m2repo
+Environment:
+  Temurin JDK 17.0.21.1+2
+  Maven 3.9.11
+  workspace-local TMP/TEMP
+
+Result: BUILD SUCCESS
+Modules: 9 (parent + 8)
+Tests: 16 passed, 0 failed, 0 errors, 0 skipped
+
+Test classes:
+- com.dl2.common.ProductInfoTest (2)
+- com.dl2.session.SessionPathsTest (4)
+- com.dl2.jdbc.JdbcModuleTest (1)
+- com.dl2.salesforce.SalesforceModuleTest (1)
+- com.dl2.migration.MigrationModuleTest (1)
+- com.dl2.studio.StudioModuleTest (1)
+- com.dl2.launcher.LauncherPlanTest (4)
+- com.dl2.launcher.SwtNativeExtractorTest (1)
+- com.dl2.installer.InstallerLayoutTest (1)
+
+Evidence: artifacts/verification/platform-build.log

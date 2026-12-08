@@ -1,0 +1,34 @@
+DL2 M1 MSI administrative extraction
+====================================
+Date: 2026-12-08
+Result: PASS (administrative extraction only)
+
+MSI: distribution/windows/out/DL2-0.1.0-M1.msi
+MSI size: 34,643,968 bytes
+msiexec exit: 0
+Target: work/msi-admin3
+
+Extracted payload:
+  DL2/DataLoader/VERSION.txt
+  DL2/DataLoader/app/dataloader-67.0.0.jar
+  DL2/DataLoader/app/dl2-*.jar
+  DL2/DataLoader/app/swtwin32_x86_64-4.36.jar
+  DL2/DataLoader/defaults/*
+  DL2/DataLoader/launcher/*
+
+Decompiled MSI tables verify:
+  - InstallRootAcl: Users read/execute; Administrators/SYSTEM full
+  - SharedRootAcl: Users read/execute; Administrators/SYSTEM full
+  - ProgramMenuFolder: DL2 Data Migration folder
+  - ClassicShortcut: DL2 Data Loader
+  - StudioShortcut: DL2 Migration Studio
+
+Not verified in this environment:
+  - elevated per-machine installation to C:\Program Files
+  - actual All Users shortcut creation after install
+  - ACL enforcement after MSI install
+  - uninstall / upgrade / rollback
+
+These require an elevated clean Windows VM and are part of the D4 validation
+gate. The MSI was built with ICE validation skipped (-sval) because the
+assessment host's Windows Installer service could not run ICE actions.

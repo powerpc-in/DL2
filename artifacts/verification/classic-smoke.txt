@@ -1,0 +1,27 @@
+DL2 M1 classic launcher smoke test
+=================================
+Date: 2026-12-08
+Result: PASS
+
+Inputs:
+- MSI: distribution/windows/out/DL2-0.1.0-M1.msi
+- Administrative extraction: work/msi-admin3
+- Classic launcher: work/msi-admin3/DL2/DataLoader/launcher/dl2-classic.cmd
+- JDK: Temurin 17.0.21.1+2
+- LOCALAPPDATA redirected to work/localappdata3 for the assessment host
+- TMP/TEMP redirected to work/tmp
+
+Observed:
+- cmd launcher process remained alive while the child JVM ran.
+- Child JVM window title: "Salesforce Data Loader 67.0.0"
+- Per-session tree created under:
+  work/localappdata3/DL2/DataLoader/sessions/sConsole-p5188-...
+- SWT native DLLs extracted into the session temp tree.
+- Process killed after the smoke check; no credentials or user data used.
+
+Notes:
+- The assessment host's real user profile root is ACL-restricted, so LOCALAPPDATA
+  was redirected for this test. A normal Windows user profile is writable.
+- The launcher now prepends the Windows SWT JAR and extracts native DLLs into
+  the session temp directory, avoiding a writable install tree and avoiding the
+  macOS SWT classes embedded in the shaded Salesforce JAR.

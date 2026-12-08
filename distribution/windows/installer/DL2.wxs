@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+  <Product Id="*"
+           Name="DL2 DataLoader (Milestone 1 Prototype)"
+           Language="1033"
+           Version="0.1.0.0"
+           Manufacturer="DL2"
+           UpgradeCode="6B6A9D8E-4E31-4E3D-9F5A-2E8B0B8A6C11">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Platform="x64"
+             Description="DL2 machine-wide deployment prototype"
+             Comments="Milestone 1 prototype. No migration features." />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer DL2 version is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="VENDORFOLDER" Name="DL2">
+          <Directory Id="INSTALLDIR" Name="DataLoader" />
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="DL2MENU" Name="DL2 Data Migration" />
+      </Directory>
+
+      <Directory Id="CommonAppDataFolder">
+        <Directory Id="DL2PROGRAMDATA" Name="DL2">
+          <Directory Id="DL2PDDATALOADER" Name="DataLoader">
+            <Directory Id="DL2SHARED" Name="Shared" />
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="InstallRootAcl" Guid="A1B2C3D4-1111-4E3D-9F5A-2E8B0B8A6C21" Win64="yes">
+        <CreateFolder>
+          <util:PermissionEx User="Users" GenericRead="yes" GenericExecute="yes" />
+          <util:PermissionEx User="Administrators" GenericAll="yes" />
+          <util:PermissionEx User="SYSTEM" GenericAll="yes" />
+        </CreateFolder>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DL2SHARED">
+      <Component Id="SharedRootAcl" Guid="A1B2C3D4-2222-4E3D-9F5A-2E8B0B8A6C22" Win64="yes">
+        <CreateFolder>
+          <util:PermissionEx User="Users" GenericRead="yes" GenericExecute="yes" />
+          <util:PermissionEx User="Administrators" GenericAll="yes" />
+          <util:PermissionEx User="SYSTEM" GenericAll="yes" />
+        </CreateFolder>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DL2MENU">
+      <Component Id="StartMenuShortcuts" Guid="A1B2C3D4-3333-4E3D-9F5A-2E8B0B8A6C23" Win64="yes">
+        <Shortcut Id="ClassicShortcut"
+                  Name="DL2 Data Loader"
+                  Description="DL2 Data Loader (classic Salesforce Data Loader)"
+                  Target="[INSTALLDIR]launcher\dl2-classic.cmd"
+                  WorkingDirectory="INSTALLDIR"
+                  Advertise="no" />
+        <Shortcut Id="StudioShortcut"
+                  Name="DL2 Migration Studio"
+                  Description="DL2 Migration Studio (Milestone 1 foundation)"
+                  Target="[INSTALLDIR]launcher\dl2-studio.cmd"
+                  WorkingDirectory="INSTALLDIR"
+                  Advertise="no" />
+        <RemoveFolder Id="RemoveDL2Menu" On="uninstall" />
+        <RegistryValue Root="HKLM"
+                       Key="Software\DL2\DataLoader"
+                       Name="StartMenu"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="MainFeature" Title="DL2 DataLoader" Level="1">
+      <ComponentRef Id="InstallRootAcl" />
+      <ComponentRef Id="SharedRootAcl" />
+      <ComponentRef Id="StartMenuShortcuts" />
+      <ComponentGroupRef Id="Payload" />
+    </Feature>
+  </Product>
+</Wix>
