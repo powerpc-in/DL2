@@ -3,8 +3,8 @@ package com.dl2.jdbc;
 import java.util.List;
 
 /**
- * DL2 JDBC module. The first internal slice implements PostgreSQL SELECT as a
- * source through the existing Salesforce Data Loader DatabaseReader.
+ * DL2 JDBC module. PostgreSQL and MySQL are live-tested SELECT sources; SQL
+ * Server and Snowflake share the same DAO path and driver selection.
  */
 public final class JdbcModule {
     public static final String MODULE_NAME = "dl2-jdbc";
@@ -15,6 +15,6 @@ public final class JdbcModule {
     }
 
     public static String status() {
-        return "postgresql-select-source";
+        return "multi-database-select-source";
     }
 }

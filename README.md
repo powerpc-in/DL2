@@ -1,7 +1,7 @@
 # DL2 — Salesforce Data Loader Extension and Data Migration Platform
 
-**Repository:** `powerpc-in/DL2` (private)  
-**Status:** Internal-use RDBMS extension; PostgreSQL SELECT source working  
+**Repository:** `powerpc-in/DL2` (public)  
+**Status:** Internal-use RDBMS extension; PostgreSQL and MySQL live-tested; Snowflake/SQL Server paths ready for live credentials  
 **Classic product:** Salesforce Data Loader v67.0.0  
 **Source baseline:** tag `v67.0.0`, commit `6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a`  
 **License:** BSD-3-Clause (see `LICENSE` and `NOTICE`)
@@ -17,11 +17,13 @@ The current priority is narrow:
 1. **Preserve the classic Data Loader** and all existing CSV/Salesforce operations.
 2. **Add practical RDBMS source and destination support** using JDBC and the existing Data Loader DAO/process architecture.
 
-Milestone 1 established the repository and Windows foundation. The first RDBMS
-slice now connects to PostgreSQL, executes a SELECT through the existing
-`DatabaseReader`, and writes results through the existing `CSVFileWriter`.
-Commercial installer, sharing, orchestration, and UI work is deliberately
-deferred. See [`docs/12-internal-rdbms-reassessment.md`](docs/12-internal-rdbms-reassessment.md).
+Milestone 1 established the repository and Windows foundation. The RDBMS slice
+now supports a shared JDBC source path for PostgreSQL, SQL Server, Snowflake,
+and MySQL-compatible databases, reading bounded batches through the existing
+`DatabaseReader` and writing through the existing `CSVFileWriter`. PostgreSQL
+and MariaDB/MySQL are live-tested. Commercial installer, sharing, orchestration,
+and UI work is deliberately deferred. See
+[`docs/13-rdbms-connector-status.md`](docs/13-rdbms-connector-status.md).
 
 ---
 

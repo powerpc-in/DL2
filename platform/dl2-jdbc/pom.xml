@@ -31,6 +31,24 @@
       <artifactId>postgresql</artifactId>
       <version>42.7.15</version>
     </dependency>
+    <!-- Apache-2.0 Snowflake driver. 4.4.1 is the stable 4.x line. -->
+    <dependency>
+      <groupId>net.snowflake</groupId>
+      <artifactId>snowflake-jdbc</artifactId>
+      <version>4.4.1</version>
+    </dependency>
+    <!-- MIT SQL Server driver; jre11 classifier is Java 11+ compatible. -->
+    <dependency>
+      <groupId>com.microsoft.sqlserver</groupId>
+      <artifactId>mssql-jdbc</artifactId>
+      <version>13.6.3.jre11</version>
+    </dependency>
+    <!-- LGPL-2.1 MariaDB Connector/J, preferred MySQL-compatible driver. -->
+    <dependency>
+      <groupId>org.mariadb.jdbc</groupId>
+      <artifactId>mariadb-java-client</artifactId>
+      <version>3.5.11</version>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>

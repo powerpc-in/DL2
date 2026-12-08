@@ -38,15 +38,18 @@ class PostgresLegacyReaderTest {
         try (LegacyDatabaseReader source = LegacyDatabaseReader.open(profile,
                 "select id, external_id, name, annual_revenue, active from accounts order by id",
                 configDir, 2)) {
-            LegacyDatabaseReader.QueryResult result = source.readAllWithConfig(2);
-            List<TableRow> rows = result.rows();
             assertEquals(List.of("id", "external_id", "name", "annual_revenue", "active"),
-                    result.columns());
-            assertEquals(3, rows.size());
-            assertEquals("A-1001", rows.get(0).get("external_id"));
-            assertEquals("Acme Industrial", rows.get(0).get("name"));
-            assertNotNull(rows.get(0).get("annual_revenue"));
-            assertNotNull(result.appConfig());
+                    source.columns());
+            List<TableRow> first = source.readNextBatch(2);
+            List<TableRow> second = source.readNextBatch(2);
+            List<TableRow> end = source.readNextBatch(2);
+            assertEquals(2, first.size());
+            assertEquals(1, second.size());
+            assertTrue(end.isEmpty());
+            assertEquals("A-1001", first.get(0).get("external_id"));
+            assertEquals("Acme Industrial", first.get(0).get("name"));
+            assertNotNull(first.get(0).get("annual_revenue"));
+            assertNotNull(source.appConfig());
         }
     }
 }

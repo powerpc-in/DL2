@@ -8,7 +8,7 @@ This Maven reactor contains the DL2-authored modules. It does not modify or repa
 |---|---|
 | `dl2-common` | Product identity and common primitives |
 | `dl2-session` | Per-user/per-session path calculation, config seeding, session lock, shared workspace paths |
-| `dl2-jdbc` | PostgreSQL JDBC connection test, SQL source, upstream `DatabaseReader` adapter, CSV CLI |
+| `dl2-jdbc` | Shared JDBC connection test, SQL source, upstream `DatabaseReader` adapter, streaming CSV CLI, PostgreSQL/SQL Server/Snowflake/MySQL driver selection |
 | `dl2-salesforce` | Foundation marker and protected-namespace guard; no adapter implementation |
 | `dl2-migration` | Foundation marker; no migration engine |
 | `dl2-studio` | Placeholder entry point; no UI |
@@ -32,30 +32,38 @@ Or manually:
 mvn -B -ntp clean verify
 ```
 
-### PostgreSQL integration test
+### PostgreSQL/MySQL integration tests
 
-The real PostgreSQL test is opt-in:
+The real database tests are opt-in:
 
 ```powershell
 $env:DL2_PG_URL='jdbc:postgresql://127.0.0.1:55432/dl2_demo'
 $env:DL2_PG_USER='dl2'
 $env:DL2_PG_PASSWORD=''
+$env:DL2_MYSQL_URL='jdbc:mariadb://127.0.0.1:3307/dl2_demo?useSsl=false'
+$env:DL2_MYSQL_USER='dl2'
+$env:DL2_MYSQL_PASSWORD='<local-test-password>'
 mvn -B -ntp -pl dl2-jdbc -am test
 ```
 
-Without those variables, the test is skipped and the rest of the build remains offline-safe.
+Without those variables, the tests are skipped and the rest of the build remains offline-safe.
 
-## First slice
+Snowflake and SQL Server drivers are on the classpath and their URL/context
+generation is tested, but live tests require external accounts/servers.
+
+## First slices
 
 `com.dl2.jdbc.cli.DatabaseToCsvCommand`:
 
 1. Tests the JDBC connection.
 2. Generates the upstream `database-conf.xml` shape.
-3. Reads through the existing `DatabaseReader`.
-4. Writes through the existing `CSVFileWriter`.
+3. Reads bounded batches through the existing `DatabaseReader`.
+4. Writes each batch through the existing `CSVFileWriter`.
+5. Optionally generates a `databaseRead` process config for the existing
+   `ProcessRunner`.
 
-See `../docs/12-internal-rdbms-reassessment.md` and
-`../artifacts/verification/rdbms-first-slice.txt`.
+See `../docs/13-rdbms-connector-status.md` and
+`../artifacts/verification/rdbms-connectors.txt`.
 
 ## Boundary
 

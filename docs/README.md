@@ -54,6 +54,10 @@
     Current internal-use scope, existing-vs-missing database capability matrix,
     driver decisions, recommended sequence, and R1 evidence.
 
+14. **[13 — RDBMS connector status](13-rdbms-connector-status.md)**  
+    Snowflake/SQL Server/MySQL driver decisions, shared design, live test
+    evidence, Data Loader process handoff, and remaining gaps.
+
 ---
 
 ## Bottom line
