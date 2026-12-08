@@ -140,8 +140,16 @@ It does **not** prove a live upsert. No real Salesforce credentials were availab
 | Credential encryption/decryption | PASS |
 | Process config generation | PASS |
 | Live Salesforce operation | **NOT TESTED** |
+| GitHub Actions (header `a7d0369`) | **SUCCESS** — 28 tests, 2 live DB tests skipped |
 
-CI must be run after pushing this slice; it will skip the two live database tests on the hosted runner.
+CI: [run 48081207480](https://github.com/powerpc-in/DL2/actions/runs/48081207480)
+
+Evidence files:
+
+- `artifacts/verification/r3-execution.txt`
+- `artifacts/verification/r3-full-build.log`
+- `artifacts/verification/r3-jdbc-tests.log`
+- `artifacts/verification/r3-ci.txt`
 
 ---
 
