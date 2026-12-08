@@ -30,6 +30,16 @@ Full Maven reactor executed.
 Observed tests: all module tests passed; PostgreSQL integration test skipped
 because no database is provisioned on the hosted runner.
 
+Multi-connector CI run
+----------------------
+Run: https://github.com/powerpc-in/DL2/actions/runs/48073563447
+Head: f92a20c5 (feature/r2-multi-rdbms)
+Conclusion: success
+Full reactor: BUILD SUCCESS
+JDBC module: 12 tests, 0 failures, 2 database tests skipped on hosted runner
+The Snowflake, SQL Server, MariaDB and PostgreSQL drivers resolved.
+
+
 Visibility
 ----------
 Repository verified public before and after the work.
