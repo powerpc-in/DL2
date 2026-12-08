@@ -219,3 +219,39 @@ work/accounts-from-pg.csv (ignored working artifact)
 - Distributed/Kubernetes execution.
 - Advanced checkpoint/recovery.
 - Snowflake/MySQL implementation before R2/R3.
+
+---
+
+## 11. Implementation record
+
+The R1 code is on `feature/r1-postgresql-source` at commit
+`cabb10fa365bad2be1e8034de31fb093791ec8c3`.
+
+Implemented:
+
+- `com.dl2.jdbc.JdbcConnectionProfile`
+- `com.dl2.jdbc.JdbcConnectionTester`
+- `com.dl2.jdbc.legacy.DatabaseConfGenerator`
+- `com.dl2.jdbc.legacy.LegacyDatabaseReader`
+- `com.dl2.jdbc.cli.DatabaseToCsvCommand`
+- PostgreSQL driver dependency
+- Local upstream-artifact installation helper
+- Unit and real-PostgreSQL tests
+
+Actual results:
+
+```text
+JDBC module: 6 tests, 0 failures, 0 errors, 0 skipped
+Full sidecar reactor: 21 tests, 0 failures, 0 errors, 0 skipped
+PostgreSQL: 18.6, 3 rows retrieved, CSV written with 3 data rows
+```
+
+Evidence: `artifacts/verification/rdbms-first-slice.txt`.
+
+Next slice:
+
+1. Add SQL Server driver and test a real connection.
+2. Generate a minimal batch `database-conf.xml`/`process-conf.xml` for
+   database-to-Salesforce and test with a sandbox.
+3. Add environment-based connection profiles if the CLI is used regularly.
+
