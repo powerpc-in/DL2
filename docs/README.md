@@ -58,6 +58,10 @@
     Snowflake/SQL Server/MySQL driver decisions, shared design, live test
     evidence, Data Loader process handoff, and remaining gaps.
 
+15. **[14 — R3 database-to-Salesforce execution](14-r3-database-to-salesforce.md)**  
+    Encrypted Salesforce credentials, direct `databaseRead` execution through
+    `DataLoaderRunner`, actual execution evidence, and live-validation status.
+
 ---
 
 ## Bottom line

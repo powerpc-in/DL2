@@ -51,7 +51,7 @@ Without those variables, the tests are skipped and the rest of the build remains
 Snowflake and SQL Server drivers are on the classpath and their URL/context
 generation is tested, but live tests require external accounts/servers.
 
-## First slices
+## Commands
 
 `com.dl2.jdbc.cli.DatabaseToCsvCommand`:
 
@@ -59,11 +59,18 @@ generation is tested, but live tests require external accounts/servers.
 2. Generates the upstream `database-conf.xml` shape.
 3. Reads bounded batches through the existing `DatabaseReader`.
 4. Writes each batch through the existing `CSVFileWriter`.
-5. Optionally generates a `databaseRead` process config for the existing
-   `ProcessRunner`.
 
-See `../docs/13-rdbms-connector-status.md` and
-`../artifacts/verification/rdbms-connectors.txt`.
+`com.dl2.jdbc.cli.DatabaseToSalesforceCommand`:
+
+1. Tests the JDBC connection and validates the SQL.
+2. Encrypts the Salesforce password with the official Data Loader key utility.
+3. Generates `database-conf.xml` and `process-conf.xml`.
+4. Launches the existing `DataLoaderRunner` in `databaseRead` batch mode.
+5. Returns the Data Loader exit code and leaves success/error files in the run
+   status directory.
+
+See `../docs/14-r3-database-to-salesforce.md` and
+`../artifacts/verification/r3-execution.txt`.
 
 ## Boundary
 

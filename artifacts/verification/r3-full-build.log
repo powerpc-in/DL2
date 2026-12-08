@@ -1,0 +1,366 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] DL2 Platform                                                       [pom]
+[INFO] DL2 Common                                                         [jar]
+[INFO] DL2 Session                                                        [jar]
+[INFO] DL2 JDBC                                                           [jar]
+[INFO] DL2 Salesforce Adapter                                             [jar]
+[INFO] DL2 Migration                                                      [jar]
+[INFO] DL2 Studio                                                         [jar]
+[INFO] DL2 Launcher Prototype                                             [jar]
+[INFO] DL2 Installer Layout                                               [jar]
+[INFO] 
+[INFO] ------------------------< com.dl2:dl2-platform >------------------------
+[INFO] Building DL2 Platform 0.1.0-SNAPSHOT                               [1/9]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-platform ---
+[INFO] 
+[INFO] -------------------------< com.dl2:dl2-common >-------------------------
+[INFO] Building DL2 Common 0.1.0-SNAPSHOT                                 [2/9]
+[INFO]   from dl2-common\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-common ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-common\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-common ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-common\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-common ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-common ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-common\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-common ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-common ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.common.ProductInfoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.164 s -- in com.dl2.common.ProductInfoTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-common ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-common\target\dl2-common-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------------< com.dl2:dl2-session >-------------------------
+[INFO] Building DL2 Session 0.1.0-SNAPSHOT                                [3/9]
+[INFO]   from dl2-session\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-session ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-session\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-session ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-session\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-session ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-session ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-session\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-session ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-session ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.session.SessionPathsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.712 s -- in com.dl2.session.SessionPathsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-session ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-session\target\dl2-session-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------------------< com.dl2:dl2-jdbc >--------------------------
+[INFO] Building DL2 JDBC 0.1.0-SNAPSHOT                                   [4/9]
+[INFO]   from dl2-jdbc\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-jdbc ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-jdbc\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-jdbc ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-jdbc\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-jdbc ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-jdbc ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-jdbc\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-jdbc ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-jdbc ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.jdbc.JdbcConnectionProfileTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.dl2.jdbc.JdbcConnectionProfileTest
+[INFO] Running com.dl2.jdbc.JdbcDialectTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.240 s -- in com.dl2.jdbc.JdbcDialectTest
+[INFO] Running com.dl2.jdbc.JdbcModuleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.dl2.jdbc.JdbcModuleTest
+[INFO] Running com.dl2.jdbc.legacy.DatabaseConfGeneratorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.dl2.jdbc.legacy.DatabaseConfGeneratorTest
+[INFO] Running com.dl2.jdbc.legacy.DataLoaderProcessConfigGeneratorTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.dl2.jdbc.legacy.DataLoaderProcessConfigGeneratorTest
+[INFO] Running com.dl2.jdbc.legacy.MysqlLegacyReaderTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.534 s -- in com.dl2.jdbc.legacy.MysqlLegacyReaderTest
+[INFO] Running com.dl2.jdbc.legacy.PostgresLegacyReaderTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.670 s -- in com.dl2.jdbc.legacy.PostgresLegacyReaderTest
+[INFO] Running com.dl2.jdbc.legacy.SalesforceCredentialsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.219 s -- in com.dl2.jdbc.legacy.SalesforceCredentialsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-jdbc ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-jdbc\target\dl2-jdbc-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------------< com.dl2:dl2-salesforce >-----------------------
+[INFO] Building DL2 Salesforce Adapter 0.1.0-SNAPSHOT                     [5/9]
+[INFO]   from dl2-salesforce\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-salesforce ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-salesforce\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-salesforce ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-salesforce\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-salesforce ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-salesforce ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-salesforce\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-salesforce ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-salesforce ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.salesforce.SalesforceModuleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.212 s -- in com.dl2.salesforce.SalesforceModuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-salesforce ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-salesforce\target\dl2-salesforce-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------------< com.dl2:dl2-migration >------------------------
+[INFO] Building DL2 Migration 0.1.0-SNAPSHOT                              [6/9]
+[INFO]   from dl2-migration\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-migration ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-migration\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-migration ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-migration\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-migration ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-migration ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-migration\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-migration ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-migration ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.migration.MigrationModuleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in com.dl2.migration.MigrationModuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-migration ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-migration\target\dl2-migration-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------------< com.dl2:dl2-studio >-------------------------
+[INFO] Building DL2 Studio 0.1.0-SNAPSHOT                                 [7/9]
+[INFO]   from dl2-studio\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-studio ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-studio\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-studio ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-studio\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-studio ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-studio ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-studio\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-studio ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-studio ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.studio.StudioModuleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in com.dl2.studio.StudioModuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-studio ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-studio\target\dl2-studio-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------------< com.dl2:dl2-launcher >------------------------
+[INFO] Building DL2 Launcher Prototype 0.1.0-SNAPSHOT                     [8/9]
+[INFO]   from dl2-launcher\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-launcher ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-launcher\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-launcher ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-launcher\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-launcher ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-launcher ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-launcher\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-launcher ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-launcher ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.launcher.LauncherPlanTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.388 s -- in com.dl2.launcher.LauncherPlanTest
+[INFO] Running com.dl2.launcher.SwtNativeExtractorTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.300 s -- in com.dl2.launcher.SwtNativeExtractorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-launcher ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-launcher\target\dl2-launcher-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------------< com.dl2:dl2-installer >------------------------
+[INFO] Building DL2 Installer Layout 0.1.0-SNAPSHOT                       [9/9]
+[INFO]   from dl2-installer\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dl2-installer ---
+[INFO] Deleting D:\PowerPC\Data Loader\platform\dl2-installer\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dl2-installer ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-installer\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ dl2-installer ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dl2-installer ---
+[INFO] skip non existing resourceDirectory D:\PowerPC\Data Loader\platform\dl2-installer\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ dl2-installer ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ dl2-installer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dl2.installer.InstallerLayoutTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.262 s -- in com.dl2.installer.InstallerLayoutTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ dl2-installer ---
+[INFO] Building jar: D:\PowerPC\Data Loader\platform\dl2-installer\target\dl2-installer-0.1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for DL2 Platform 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] DL2 Platform ....................................... SUCCESS [  0.871 s]
+[INFO] DL2 Common ......................................... SUCCESS [ 12.720 s]
+[INFO] DL2 Session ........................................ SUCCESS [  3.793 s]
+[INFO] DL2 JDBC ........................................... SUCCESS [ 18.634 s]
+[INFO] DL2 Salesforce Adapter ............................. SUCCESS [  4.740 s]
+[INFO] DL2 Migration ...................................... SUCCESS [  3.105 s]
+[INFO] DL2 Studio ......................................... SUCCESS [  3.160 s]
+[INFO] DL2 Launcher Prototype ............................. SUCCESS [  7.071 s]
+[INFO] DL2 Installer Layout ............................... SUCCESS [  3.247 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  57.863 s
+[INFO] Finished at: 2026-12-08T19:54:52+05:30
+[INFO] ------------------------------------------------------------------------

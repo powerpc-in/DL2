@@ -1,0 +1,17 @@
+DL2 R3 CI result
+================
+Date: 2026-12-08
+Branch: feature/r3-db-to-salesforce
+Head: a7d0369e6094509a88c53cee5032eaacf7b4135b
+Run: https://github.com/powerpc-in/DL2/actions/runs/48081207480
+Conclusion: success
+
+Maven: C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin\mvn.cmd
+Java:  C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64
+Full reactor: BUILD SUCCESS
+JDBC module: 13 tests, 0 failures, 0 errors, 2 skipped (live PostgreSQL/MySQL)
+Full reactor: 28 tests, 0 failures, 0 errors, 2 skipped
+
+The skipped tests are the two live database tests. They passed locally with
+PostgreSQL 18.6 and MariaDB 11.4.5; they are not counted as passing integration
+tests on the hosted runner.

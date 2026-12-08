@@ -1,7 +1,7 @@
 # DL2 — Salesforce Data Loader Extension and Data Migration Platform
 
 **Repository:** `powerpc-in/DL2` (public)  
-**Status:** Internal-use RDBMS extension; PostgreSQL and MySQL live-tested; Snowflake/SQL Server paths ready for live credentials  
+**Status:** Internal-use RDBMS extension; PostgreSQL/MySQL live; database-to-Salesforce execution path implemented, live Salesforce validation pending credentials  
 **Classic product:** Salesforce Data Loader v67.0.0  
 **Source baseline:** tag `v67.0.0`, commit `6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a`  
 **License:** BSD-3-Clause (see `LICENSE` and `NOTICE`)
@@ -124,22 +124,37 @@ cd platform
 mvn clean verify
 ```
 
-### First RDBMS slice
+### RDBMS source and migration
 
 ```powershell
 $env:DL2_DB_PASSWORD=''
-java -cp "<dl2-jdbc classes>;<dl2-common classes>;<dataloader jar>;<postgresql jar>" `
-  com.dl2.jdbc.cli.DatabaseToCsvCommand `
-  --url jdbc:postgresql://127.0.0.1:55432/dl2_demo `
-  --user dl2 `
-  --query "select id, external_id, name, annual_revenue, active from accounts order by id" `
+java -cp "<classpath>" com.dl2.jdbc.cli.DatabaseToCsvCommand `
+  --dialect postgresql --host 127.0.0.1 --port 55432 --database dl2_demo `
+  --user dl2 --query "select id, external_id, name from accounts order by id" `
   --output accounts.csv
 ```
 
-This uses the existing Data Loader `DatabaseReader` and `CSVFileWriter`. The
-CSV can then be used by the existing Data Loader insert/upsert operation. Direct
-database-to-Salesforce batch handoff is the next slice and requires a Salesforce
-sandbox.
+This uses the existing Data Loader `DatabaseReader` and `CSVFileWriter`.
+
+For a direct database-to-Salesforce migration through the existing
+`databaseRead` batch path:
+
+```powershell
+$env:DL2_DB_PASSWORD='<db-password>'
+$env:DL2_SFDC_PASSWORD='<salesforce-password>'
+$env:DL2_SFDC_KEY_FILE="$env:USERPROFILE\.dataloader\dataLoader.key"
+
+java -cp "<classpath>" com.dl2.jdbc.cli.DatabaseToSalesforceCommand `
+  --dialect mysql --host db.local --database demo --db-user dl2 `
+  --query "select id, external_id, name from accounts order by id" `
+  --entity Account --operation upsert --external-id-field External_Id__c `
+  --mapping-file accountUpsert.sdl --sfdc-username integration@example.com
+```
+
+The Salesforce password is encrypted with the official Data Loader key file and
+never appears in plaintext in generated configuration. Direct execution was
+tested up to Salesforce authentication; live upsert awaits sandbox credentials.
+See [`docs/14-r3-database-to-salesforce.md`](docs/14-r3-database-to-salesforce.md).
 
 The upstream build and baseline evidence are recorded in [`baseline/v67.0.0/`](baseline/v67.0.0/). The original suite is **not green as found**; failures are triaged in [`docs/05-regression-baseline-and-test-strategy.md`](docs/05-regression-baseline-and-test-strategy.md).
 
