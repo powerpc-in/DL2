@@ -1,0 +1,6 @@
+tag=v67.0.0
+commit=6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a
+source_repository=https://github.com/forcedotcom/dataloader
+release_asset=dataloader_v67.0.0.zip
+release_sha256=ca9e67558772d76e794e95c9c9db3ec5286faa31dcf83b6faf3312818da66587
+source_archive_sha256=768ea803cfefe2343dfc674f918912b20843457a35a1da8774f89a874e81c3a9

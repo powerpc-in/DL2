@@ -1,0 +1,46 @@
+# NOTICE
+
+DL2 — Salesforce Data Loader Extension and Data Migration Platform
+
+This repository contains and depends on material owned by Salesforce, Inc. and other third parties.
+
+## Salesforce Data Loader
+
+Portions of this repository contain the source of Salesforce Data Loader v67.0.0:
+
+- Source: https://github.com/forcedotcom/dataloader
+- Tag: v67.0.0
+- Commit: 6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a
+- Copyright (c) 2015, salesforce.com, inc.
+- License: BSD-3-Clause (reproduced in the repository `LICENSE` and in the upstream source `license.txt`)
+
+The upstream source is preserved under `upstream/dataloader-67.0.0/` with its original package names, copyright notices, and license. DL2 does not claim ownership of the upstream source and does not modify upstream packages in Milestones 0–2.
+
+DL2 is not an official Salesforce product and is not endorsed by Salesforce, Inc. "Salesforce" and related marks are trademarks of Salesforce, Inc.
+
+## DL2-authored material
+
+New DL2 source, documentation, installer resources, and tests are Copyright (c) 2026, DL2 contributors, and are provided under the BSD-3-Clause license in `LICENSE`, unless a file states otherwise.
+
+The assessment package was originally drafted under the working product name "PowerPC" and has been renamed to DL2. Historical assessment logs retain old host paths as evidence; the Salesforce namespace and upstream files are unchanged.
+
+## Third-party components
+
+Upstream Data Loader includes or depends on third-party components. Their notices and licenses remain in the upstream source and its dependency artifacts, including but not limited to:
+
+- Eclipse SWT / JFace — Eclipse Public License 2.0
+- Apache Commons DBCP, IO, Text — Apache License 2.0
+- Apache Log4j 2 — Apache License 2.0
+- Spring Framework — Apache License 2.0
+- Force Partner API / Force WSC — Salesforce-compatible partner API components (see upstream notices)
+- JUnit, Mockito, H2, and other test dependencies (see their project licenses)
+
+DL2 Milestone 1 scaffolding uses JUnit 5 for tests. Any future bundled JDBC driver or JRE is subject to the license review and notices required by D3 and D5. In particular:
+
+- MySQL Connector/J is GPLv2 with a FOSS exception; commercial redistribution requires legal review.
+- MariaDB Connector/J is LGPL 2.1; compatibility and notices must be validated before distribution.
+- A bundled Temurin JRE 17 is GPLv2 with the Classpath Exception; its notices must be included in the distribution.
+
+## No warranty
+
+The software and assessment material are provided "AS IS", without warranty of any kind. See `LICENSE`.

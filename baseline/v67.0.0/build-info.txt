@@ -1,0 +1,24 @@
+Baseline build information
+==========================
+
+Assessment date: 2026-12-07
+Baseline tag: v67.0.0
+Baseline commit: 6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a
+
+Host OS: Windows (assessment host)
+JDK: Eclipse Temurin 17.0.21.1+2 (build 17.0.21.1+2)
+Maven: Apache Maven 3.9.11
+Maven Surefire: 3.5.3
+Build helper: portable 7-Zip console invoked by the upstream Ant packaging step
+
+Build directory: clean copy of upstream source, not upstream/ itself
+Repository: workspace-local Maven repository
+Test isolation: workspace-local user.home, TMP, TEMP
+
+As-found result:
+  Tests run: 230, Failures: 8, Errors: 10, Skipped: 1
+
+Controlled result:
+  Tests run: 230, Failures: 6, Errors: 7, Skipped: 1
+
+The original suite is not green. See test-triage.md.

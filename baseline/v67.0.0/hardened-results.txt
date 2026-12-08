@@ -1,0 +1,32 @@
+Hardened upstream baseline — v67.0.0
+====================================
+
+Run date: 2026-12-08
+Source: clean copy of upstream/dataloader-67.0.0
+JVM: Temurin 17.0.21.1+2
+Maven: 3.9.11
+Hardening: isolated user.home, TMP/TEMP, timezone, and UTF-8
+
+Result (unique tests):
+  Tests:    230
+  Passed:   221
+  Failures: 2
+  Errors:   6 unique database tests (12 reported entries due to Surefire reruns)
+  Skipped:  1
+  Build:    FAILURE
+
+Reported XML totals (includes reruns):
+  tests=236, failures=2, errors=12, skipped=1
+
+Remaining failures:
+  - com.salesforce.dataloader.dyna.DateConverterTest.testUserSpecifiedTimeZoneIsUsed
+  - com.salesforce.dataloader.util.AppUtilTest.testExec
+  - com.salesforce.dataloader.dao.database.DatabaseTest (6 unique tests)
+
+Resolved by hardening:
+  - CSV/BOM failures (5 tests) — forced UTF-8
+  - Encryption errors (3 tests) — isolated writable user.home
+
+Evidence:
+  - artifacts/logs/baseline-hardened.log
+  - work/upstream-baseline-src/target/surefire-reports/

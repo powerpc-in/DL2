@@ -1,0 +1,42 @@
+# Assessment/build tooling and caches (never committed)
+/.tools/
+/work/
+/acl-recovery/
+**/target/
+**/.m2repo/
+**/.mvn/wrapper/maven-wrapper.jar
+distribution/windows/out/
+distribution/windows/staging/
+distribution/windows/installer/Payload.wxs
+*.msi
+*.wixpdb
+
+# Binaries and archives that are not repository payloads
+upstream/*.zip
+release/*.zip
+release/*.jar
+release/v67.0.0/*.jar
+release/v67.0.0/META-INF/
+
+# Runtime state and secrets
+*.key
+*.p12
+*.pfx
+*.jks
+secrets.db
+*.mv.db
+*.trace.db
+*.lock.db
+**/sessions/
+**/logs/**/sdl*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE/OS clutter
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

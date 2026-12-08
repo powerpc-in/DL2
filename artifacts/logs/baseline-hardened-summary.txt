@@ -1,0 +1,33 @@
+# DL2 hardened baseline summary
+
+- Date: 2026-12-08
+- Source: Salesforce Data Loader v67.0.0 (`6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a`)
+- JDK: Temurin 17.0.21.1+2
+- Maven: 3.9.11
+- Hardening: isolated `user.home`, `TMP`/`TEMP`, timezone, `-Dfile.encoding=UTF-8`
+
+## Unique-test result
+
+| Metric | Value |
+|---|---:|
+| Tests | 230 |
+| Passed | 221 |
+| Failures | 2 |
+| Errors | 6 |
+| Skipped | 1 |
+| Build | FAILURE |
+
+Surefire reports 12 error entries for the six database tests because it reruns failed tests.
+
+## Remaining failures
+
+1. `DateConverterTest.testUserSpecifiedTimeZoneIsUsed`
+2. `AppUtilTest.testExec`
+3. Six `DatabaseTest` tests (H2 fixture read-only)
+
+## Resolved by hardening
+
+- All five CSV/BOM failures (forced UTF-8).
+- All three encryption errors (isolated writable user home and `.dataloader`).
+
+The original suite is still not green. See `baseline/v67.0.0/test-triage.md`.

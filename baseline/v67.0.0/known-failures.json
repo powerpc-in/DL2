@@ -1,0 +1,91 @@
+{
+  "baseline": "v67.0.0",
+  "commit": "6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a",
+  "generatedAt": "2026-12-07",
+  "note": "Observed failures in the controlled assessment run. These are triage records, not passes. Re-run and update only with captured evidence.",
+  "runs": {
+    "asFound": {
+      "tests": 230,
+      "failures": 8,
+      "errors": 10,
+      "skipped": 1,
+      "log": "artifacts/logs/baseline-as-found.log"
+    },
+    "controlled": {
+      "tests": 230,
+      "failures": 6,
+      "errors": 7,
+      "skipped": 1,
+      "log": "artifacts/logs/baseline-controlled.log"
+    },
+    "hardened": {
+      "tests": 230,
+      "passed": 221,
+      "failures": 2,
+      "errors": 6,
+      "skipped": 1,
+      "log": "artifacts/logs/baseline-hardened.log",
+      "summary": "artifacts/logs/baseline-hardened-summary.txt"
+    }
+  },
+  "openFailures": [
+    {
+      "id": "B-02",
+      "class": "com.salesforce.dataloader.dao.database.DatabaseTest",
+      "tests": [
+        "testDatabaseInsertQuery",
+        "testDatabaseUpdateQuery",
+        "testDatabaseDateMappingDate",
+        "testDatabaseDateMappingCalendar",
+        "testDatabaseDateMappingString",
+        "testDatabaseDateMappingNull"
+      ],
+      "observed": "6 unique tests, 12 reported error entries due to rerun",
+      "classification": "test-isolation",
+      "owner": "DL2 engineering",
+      "expiry": "Milestone 2",
+      "replacementCoverage": "Database DAO tests against a fresh per-class H2 database",
+      "status": "open"
+    },
+    {
+      "id": "B-03",
+      "class": "com.salesforce.dataloader.dyna.DateConverterTest",
+      "tests": [
+        "testUserSpecifiedTimeZoneIsUsed"
+      ],
+      "observed": "1 failure",
+      "classification": "potential-product-defect",
+      "owner": "DL2 architecture review",
+      "expiry": "Milestone 2",
+      "replacementCoverage": "Deterministic timezone conversion test",
+      "status": "open"
+    },
+    {
+      "id": "B-04",
+      "class": "com.salesforce.dataloader.util.AppUtilTest",
+      "tests": [
+        "testExec"
+      ],
+      "observed": "1 failure",
+      "classification": "test-platform-assumption",
+      "owner": "DL2 engineering",
+      "expiry": "Milestone 2",
+      "replacementCoverage": "Platform-aware AppUtil.exec test",
+      "status": "open"
+    }
+  ],
+  "resolvedByControlledRun": [
+    {
+      "id": "B-05",
+      "class": "com.salesforce.dataloader.EncryptionUtil.EncryptionUtilTest",
+      "observedAsFound": "3 errors",
+      "resolution": "Isolated writable user.home with .dataloader directory"
+    },
+    {
+      "id": "B-01",
+      "class": "com.salesforce.dataloader.dao.csv.CsvTest",
+      "observedAsFound": "4 failures, 1 error",
+      "resolution": "Forced UTF-8 in the hardened test JVM"
+    }
+  ]
+}
