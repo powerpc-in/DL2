@@ -10,7 +10,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -21,10 +20,6 @@ import java.util.Set;
  * database-conf.xml it already expects. No upstream class is modified.
  */
 public final class LegacyDatabaseReader implements AutoCloseable {
-    public record QueryResult(List<String> columns, List<TableRow> rows,
-                              long elapsedMillis, AppConfig appConfig) {
-    }
-
     private final DatabaseReader reader;
     private final List<String> columns;
     private final AppConfig appConfig;
@@ -69,24 +64,16 @@ public final class LegacyDatabaseReader implements AutoCloseable {
         return columns;
     }
 
-    public List<TableRow> readAll(int batchSize) throws Exception {
-        int size = normalizeBatchSize(batchSize);
-        List<TableRow> rows = new ArrayList<>();
-        while (true) {
-            List<TableRow> batch = reader.readTableRowList(size);
-            if (batch == null || batch.isEmpty()) {
-                break;
-            }
-            rows.addAll(batch);
-        }
-        return rows;
+    public AppConfig appConfig() {
+        return appConfig;
     }
 
-    public QueryResult readAllWithConfig(int batchSize) throws Exception {
-        long start = System.nanoTime();
-        List<TableRow> rows = readAll(batchSize);
-        long elapsed = (System.nanoTime() - start) / 1_000_000L;
-        return new QueryResult(columns, rows, elapsed, appConfig);
+    /**
+     * Reads one bounded batch. The caller must not retain the full result set.
+     */
+    public List<TableRow> readNextBatch(int batchSize) throws Exception {
+        List<TableRow> batch = reader.readTableRowList(normalizeBatchSize(batchSize));
+        return batch == null ? List.of() : batch;
     }
 
     @Override

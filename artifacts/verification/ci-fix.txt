@@ -1,0 +1,36 @@
+DL2 CI Maven detection fix
+==========================
+Date: 2026-12-08
+Repository: https://github.com/powerpc-in/DL2 (PUBLIC, verified)
+
+Failed run before fix
+---------------------
+Run: https://github.com/powerpc-in/DL2/actions/runs/48061643173
+Failure: Install-UpstreamArtifact.ps1 used
+  D:\a\DL2\DL2\.tools\apache-maven-3.9.11\bin\mvn.cmd
+which does not exist on GitHub Actions.
+The sidecar build step was skipped.
+
+Fix
+---
+- Resolve Maven from explicit -MavenHome, MAVEN_HOME, PATH, then local .tools.
+- Resolve Java from explicit -JavaHome, JAVA_HOME, then PATH.
+- Validate missing prerequisites with clear messages.
+- Use a workspace-local TMP/TEMP for Maven install-file.
+- Run CI on fix branches while validating.
+
+Successful run
+--------------
+Run: https://github.com/powerpc-in/DL2/actions/runs/48065565817
+Conclusion: success
+Maven resolved: C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin\mvn.cmd
+Java resolved: C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64
+Upstream artifact installed successfully.
+Full Maven reactor executed.
+Observed tests: all module tests passed; PostgreSQL integration test skipped
+because no database is provisioned on the hosted runner.
+
+Visibility
+----------
+Repository verified public before and after the work.
+No visibility-changing API action is used by this project.
