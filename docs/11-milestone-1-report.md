@@ -14,9 +14,10 @@
 |---|---|---|
 | `vendor/v67.0.0` | `973b363ebb7edf20a71517fc3c4a8c2157acd29f` | Immutable upstream source baseline |
 | `vendor-v67.0.0` tag | `973b363ebb7edf20a71517fc3c4a8c2157acd29f` | Tagged baseline |
-| `main` | `325ea72adc92f05400471ff95022dbda4eb8402f` | DL2 assessment and integration branch |
+| `main` (assessment) | `325ea72adc92f05400471ff95022dbda4eb8402f` | DL2 assessment and decisions |
 | `feature/m1-repository-and-scaffold` (implementation) | `f1a52a83875429baca83751c574c0642d944d018` | M1 implementation and verification |
 | `feature/m1-repository-and-scaffold` (report) | `b398b9aaafbeb0354c12ffa185950555a919c400` | M1 report and documentation index |
+| `main` (M1 integration) | `b4f750b52703bb3af8dad3ae442a19adc885c2fe` | M1 merge commit |
 
 Repository settings:
 
