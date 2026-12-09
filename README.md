@@ -1,7 +1,7 @@
 # DL2 — Salesforce Data Loader Extension and Data Migration Platform
 
 **Repository:** `powerpc-in/DL2` (public)  
-**Status:** Internal-use RDBMS extension; PostgreSQL/MySQL live; database-to-Salesforce OAuth migration live-tested against Developer Edition  
+**Status:** Internal-use RDBMS extension; PostgreSQL/MySQL live; database-to-Salesforce and Salesforce-to-MariaDB extraction live-tested  
 **Classic product:** Salesforce Data Loader v67.0.0  
 **Source baseline:** tag `v67.0.0`, commit `6cc5719ff4bbe9d240ec5de0ae6c21b3d2ac422a`  
 **License:** BSD-3-Clause (see `LICENSE` and `NOTICE`)
