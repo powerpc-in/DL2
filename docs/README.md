@@ -66,6 +66,10 @@
     Developer Edition OAuth PKCE result, live upsert/idempotency/update/rejection
     evidence, output files, and security notes.
 
+17. **[16 — R4 Salesforce-to-database extraction](16-r4-salesforce-to-database.md)**  
+    Existing `DatabaseWriter` reverse path, CLI, mapping, insert/update
+    semantics, live MariaDB evidence, and dialect limitations.
+
 ---
 
 ## Bottom line

@@ -73,6 +73,17 @@ generation is tested, but live tests require external accounts/servers.
 See `../docs/15-r3-live-acceptance.md` and
 `../artifacts/verification/r3-live-acceptance.txt`.
 
+`com.dl2.jdbc.cli.SalesforceToDatabaseCommand`:
+
+1. Validates the target table and `.sdl` mapping.
+2. Generates upstream `DatabaseConfig`/`SqlConfig` write configuration.
+3. Generates `process.operation=extract` with `dataAccess.type=databaseWrite`.
+4. Launches the existing `DataLoaderRunner`.
+5. Supports `insert` and explicit `update` modes; no implicit upsert.
+
+See `../docs/16-r4-salesforce-to-database.md`, `../examples/r4/`, and
+`../artifacts/verification/r4-live-acceptance.txt`.
+
 ## Boundary
 
 - No schema browser, SQL editor, migration UI, DAG engine, CDC, or enterprise

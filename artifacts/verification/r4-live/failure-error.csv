@@ -1,0 +1,2 @@
+"Id","Name","External_ID__c","Test_Name__c","Test_Amount__c","Test_Active__c","ERROR"
+"a0VNS00000hXhkg2AC","DL2 R3 Two R4","DL2-R3-002","Beta Updated","888.88","false","Failed to write item to data access object: dl2Target.  Error: Database error encountered while writing row #2 through row #3 (execute batch update). Database configuration: dl2Target.  Sql error: (conn=41) CONSTRAINT `chk_r4_reject_002` failed for `dl2_demo`.`dl2_salesforce_extract_fail`."

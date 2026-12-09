@@ -1,0 +1,110 @@
+DL2 R4 — Salesforce to MariaDB live acceptance
+==============================================
+Date: 2026-12-09
+Org: PowerPC-DevOrg (Developer Edition)
+Login: https://login.salesforce.com
+Database: MariaDB 11.4.5, dl2_demo
+Source object: DL2_Migration_Test__c
+Target: dl2_salesforce_extract
+
+OAuth authentication
+--------------------
+Existing Data Loader OAuth 2.0 Authorization Code + PKCE.
+Client: DataLoaderPartnerUI/
+Callback: localhost:7171
+Result:
+  Authorization code received successfully
+  Login succeeded using API 64.0, session API version 67.0
+No Salesforce password was supplied. No CLI token was read or injected.
+
+Source SOQL
+-----------
+SELECT Id, Name, External_ID__c, Test_Name__c, Test_Amount__c, Test_Active__c
+FROM DL2_Migration_Test__c
+WHERE External_ID__c IN ('DL2-R3-001','DL2-R3-002','DL2-R3-003')
+ORDER BY External_ID__c
+
+Initial extraction (Test A/B)
+-----------------------------
+Rows read/written: 3
+Result: 3 successful extractions, 0 errors
+Target rows after: 3
+
+Salesforce and MariaDB values matched:
+
+ID                  NAME                EXTERNAL_ID__C  TEST_NAME__C    AMOUNT   ACTIVE
+a0VNS00000hXhkf2AC  DL2 R3 One          DL2-R3-001      Alpha           1250.50  true
+a0VNS00000hXhkg2AC  DL2 R3 Two R4       DL2-R3-002      Beta Updated     888.88  false
+a0VNS00000hXhkh2AC  DL2 R3 Three        DL2-R3-003      Gamma            430.00  true
+
+Field conversion:
+- Salesforce Id, Name, External ID -> VARCHAR.
+- Test_Amount__c -> DECIMAL(16,2), values preserved (1250.50, 888.88, 430.00).
+- Test_Active__c -> VARCHAR(5), values "true"/"false". The upstream
+  DatabaseWriter passes Salesforce checkbox values as lowercase text; a native
+  TINYINT/BOOLEAN target rejected "true". This is a documented conversion
+  limitation, not a custom writer.
+
+Repeated extraction with insert mode (Test C)
+---------------------------------------------
+Same SOQL, --write-mode insert.
+Result: 0 successful extractions, 3 errors.
+Database error: Duplicate entry for PRIMARY on ID.
+DatabaseWriter rolled back the batch; target row count remained 3.
+No duplicate rows were created. There is no implicit upsert.
+
+Update propagation (Test D)
+---------------------------
+Changed Salesforce DL2-R3-002:
+  Name = DL2 R3 Two R4
+  Test_Amount__c = 888.88
+
+Ran --write-mode update --key-column Id.
+Result: 3 successful extractions, 0 errors.
+Target row DL2-R3-002 ID a0VNS00000hXhkg2AC updated in place:
+  NAME = DL2 R3 Two R4
+  TEST_AMOUNT__C = 888.88
+No duplicates.
+
+Failure / rollback (Test E)
+---------------------------
+Target table dl2_salesforce_extract_fail had:
+  CHECK (EXTERNAL_ID__C <> 'DL2-R3-002')
+Batch size: 1, insert mode.
+Result: 2 successful extractions, 1 error.
+Failed row: DL2-R3-002, constraint violation.
+Batch rollback: failed row not written.
+Valid rows DL2-R3-001 and DL2-R3-003 were committed.
+The failure table was truncated after the test; final failure table rows: 0.
+Main target table remains 3 rows.
+
+This confirms existing per-batch commit/rollback behavior. It does not provide
+all-or-nothing transaction semantics across the whole extraction when batch size
+is greater than one; a failed batch is rolled back and the extract continues.
+
+Output files
+------------
+Timestamped success/error files under each run status directory. Sanitized
+copies under artifacts/verification/r4-live/:
+
+  initial-success.csv, initial-error.csv
+  repeat-insert-success.csv, repeat-insert-error.csv
+  update-success.csv, update-error.csv
+  failure-success.csv, failure-error.csv
+
+`process.enableExtractStatusOutput=true` is generated because extraction status
+output is disabled by default upstream.
+
+Security / cleanup
+------------------
+- No Salesforce password, access token, refresh token, or auth URL committed.
+- Generated database-conf.xml was deleted after each child process.
+- No generated database-conf.xml remains under R4 run directories.
+- Local DB password was supplied via DL2_DB_PASSWORD, never committed.
+- R3 source table dl2_migration_test remains unchanged with 3 rows.
+- No NYCT-UAT access.
+
+Final target state
+------------------
+dl2_salesforce_extract: 3 rows, matching current Salesforce test records.
+dl2_salesforce_extract_fail: 0 rows.
