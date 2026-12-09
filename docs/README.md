@@ -62,6 +62,10 @@
     Encrypted Salesforce credentials, direct `databaseRead` execution through
     `DataLoaderRunner`, actual execution evidence, and live-validation status.
 
+16. **[15 — R3 live OAuth acceptance](15-r3-live-acceptance.md)**  
+    Developer Edition OAuth PKCE result, live upsert/idempotency/update/rejection
+    evidence, output files, and security notes.
+
 ---
 
 ## Bottom line

@@ -15,6 +15,14 @@ class SalesforceCredentialsTest {
     Path tempDir;
 
     @Test
+    void appendsSecurityTokenOnlyWhenProvided() {
+        assertEquals("passwordTOKEN", SalesforceCredentials.appendSecurityToken(
+                "password", "TOKEN"));
+        assertEquals("password", SalesforceCredentials.appendSecurityToken("password", ""));
+        assertEquals("password", SalesforceCredentials.appendSecurityToken("password", null));
+    }
+
+    @Test
     void encryptsWithOfficialKeyFileAndDoesNotExposePlaintext() throws Exception {
         Path keyFile = tempDir.resolve("keys").resolve("dataLoader.key");
         SalesforceCredentials.Encrypted encrypted =

@@ -1,7 +1,7 @@
 # 14 — R3: Database-to-Salesforce Execution
 
-**Status:** Execution path implemented and exercised to the Salesforce authentication boundary  
-**Live Salesforce success:** **Pending — no sandbox credentials were available**  
+**Status:** OAuth live acceptance completed; see [15 — R3 live OAuth acceptance](15-r3-live-acceptance.md)  
+**Live Salesforce success:** **PASS — 3 upserted, 3 idempotent updates, 1 rejected row**  
 **Date:** 2026-12-08
 
 ---
@@ -27,18 +27,20 @@ Inputs:
 |---|---|
 | Salesforce username | `--sfdc-username` or `DL2_SFDC_USERNAME` |
 | Salesforce password | `DL2_SFDC_PASSWORD` (or `--sfdc-password-env <name>`) |
+| Security token (if required) | `DL2_SFDC_SECURITY_TOKEN` (or `--sfdc-security-token-env <name>`) |
 | Key file | `--sfdc-key-file` or `DL2_SFDC_KEY_FILE`; default `%USERPROFILE%\.dataloader\dataLoader.key` |
 
 Behavior:
 
 1. The password is read from an environment variable, never a command-line argument.
 2. The key file is created if it does not exist, using the official Data Loader key format.
-3. The password is encrypted with `EncryptionAesUtil.encryptMsg`.
-4. `process-conf.xml` receives the encrypted value and `process.encryptionKeyFile`.
-5. The plaintext password is not written to any generated file or log.
-6. The generated `database-conf.xml`, which contains the database password because the upstream `BasicDataSource` requires it, is deleted after the child Data Loader process exits.
+3. If `DL2_SFDC_SECURITY_TOKEN` is set, it is appended to the password exactly as the Data Loader/Partner API expects. It is required only when the login IP is not trusted.
+4. The password (and token, when supplied) is encrypted with `EncryptionAesUtil.encryptMsg`.
+5. `process-conf.xml` receives the encrypted value and `process.encryptionKeyFile`.
+6. The plaintext password/token is not written to any generated file or log.
+7. The generated `database-conf.xml`, which contains the database password because the upstream `BasicDataSource` requires it, is deleted after the child Data Loader process exits.
 
-Unit test `SalesforceCredentialsTest` verifies encryption, key creation, and decryption through the official utility. The test password is not committed.
+Unit test `SalesforceCredentialsTest` verifies encryption, key creation, security-token composition, and decryption through the official utility. The test password is not committed.
 
 ### Remaining limitation
 

@@ -6,6 +6,7 @@ import com.dl2.jdbc.JdbcDialect;
 import com.dl2.jdbc.JdbcUrlBuilder;
 import com.dl2.jdbc.legacy.DataLoaderProcessConfigGenerator;
 import com.dl2.jdbc.legacy.LegacyDatabaseReader;
+import com.dl2.jdbc.legacy.SalesforceAuthMode;
 import com.dl2.jdbc.legacy.SalesforceCredentials;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -86,15 +87,38 @@ public final class DatabaseToSalesforceCommand {
                 columns = source.columns();
             }
 
-            SalesforceCredentials.Encrypted sfdc = SalesforceCredentials.fromEnvironment(
-                    options.sfdcUsername, options.sfdcPasswordEnv, options.sfdcKeyFile);
+            String sfdcUsername;
+            String encryptedPassword = null;
+            Path encryptionKeyFile = null;
+            if (options.authMode == SalesforceAuthMode.OAUTH) {
+                sfdcUsername = options.sfdcUsername;
+                if (sfdcUsername == null || sfdcUsername.isBlank()) {
+                    sfdcUsername = System.getenv(SalesforceCredentials.DEFAULT_USERNAME_ENV);
+                }
+                if (sfdcUsername == null || sfdcUsername.isBlank()) {
+                    System.err.println("Salesforce username is required for OAuth "
+                            + "(argument or " + SalesforceCredentials.DEFAULT_USERNAME_ENV + ")");
+                    return 2;
+                }
+                System.out.println("Salesforce auth: oauth (Data Loader browser PKCE)");
+            } else {
+                SalesforceCredentials.Encrypted sfdc = SalesforceCredentials.fromEnvironment(
+                        options.sfdcUsername, options.sfdcPasswordEnv, options.sfdcKeyFile,
+                        options.sfdcSecurityTokenEnv);
+                sfdcUsername = sfdc.username();
+                encryptedPassword = sfdc.encryptedPassword();
+                encryptionKeyFile = sfdc.keyFile();
+                System.out.println("Salesforce auth: password");
+            }
+
             DataLoaderProcessConfigGenerator.FilesResult configs =
                     DataLoaderProcessConfigGenerator.write(workDir, profile, options.query, columns,
                             new DataLoaderProcessConfigGenerator.Target(
-                                    options.entity, options.operation, sfdc.username(),
-                                    sfdc.encryptedPassword(), sfdc.keyFile(),
+                                    options.entity, options.operation, sfdcUsername,
+                                    encryptedPassword, encryptionKeyFile,
                                     options.externalIdField, options.mappingFile,
-                                    options.sfdcEndpoint, statusDir));
+                                    options.sfdcEndpoint, statusDir, options.authMode,
+                                    options.oauthTimeoutSeconds));
             databaseConf = configs.databaseConf();
             System.out.println("Data Loader config directory: " + workDir.toAbsolutePath());
             System.out.println("Status directory: " + statusDir.toAbsolutePath());
@@ -164,10 +188,13 @@ public final class DatabaseToSalesforceCommand {
                        --host <host> --database <db> --db-user <user> --query <SELECT>
                        --entity <SObject> --sfdc-username <user> [options]
                   --operation <insert|update|upsert>   default: upsert
+                  --auth <password|oauth>              default: password
+                  --oauth-timeout-seconds <n>          default: 300 (oauth mode)
                   --external-id-field <field>         required for upsert in practice
                   --mapping-file <file.sdl>           Data Loader mapping file
                   --sfdc-endpoint <url>               default: https://login.salesforce.com
                   --sfdc-password-env <name>          default: DL2_SFDC_PASSWORD
+                  --sfdc-security-token-env <name>    default: DL2_SFDC_SECURITY_TOKEN (optional)
                   --sfdc-key-file <path>              default: %USERPROFILE%/.dataloader/dataLoader.key
                   --db-password-env <name>            default: DL2_DB_PASSWORD
                   --work-dir <dir>                    config/status/temp output
@@ -193,10 +220,13 @@ public final class DatabaseToSalesforceCommand {
         private String query;
         private String entity;
         private String operation = "upsert";
+        private SalesforceAuthMode authMode = SalesforceAuthMode.PASSWORD;
+        private int oauthTimeoutSeconds = 300;
         private String externalIdField;
         private String mappingFile;
         private String sfdcUsername;
         private String sfdcPasswordEnv = SalesforceCredentials.DEFAULT_PASSWORD_ENV;
+        private String sfdcSecurityTokenEnv = SalesforceCredentials.DEFAULT_SECURITY_TOKEN_ENV;
         private String sfdcKeyFile;
         private String sfdcEndpoint = "https://login.salesforce.com";
         private Path workDir;
@@ -245,10 +275,13 @@ public final class DatabaseToSalesforceCommand {
                     case "--query" -> options.query = value;
                     case "--entity" -> options.entity = value;
                     case "--operation" -> options.operation = value;
+                    case "--auth" -> options.authMode = SalesforceAuthMode.parse(value);
+                    case "--oauth-timeout-seconds" -> options.oauthTimeoutSeconds = Integer.parseInt(value);
                     case "--external-id-field" -> options.externalIdField = value;
                     case "--mapping-file" -> options.mappingFile = value;
                     case "--sfdc-username" -> options.sfdcUsername = value;
                     case "--sfdc-password-env" -> options.sfdcPasswordEnv = value;
+                    case "--sfdc-security-token-env" -> options.sfdcSecurityTokenEnv = value;
                     case "--sfdc-key-file" -> options.sfdcKeyFile = value;
                     case "--sfdc-endpoint" -> options.sfdcEndpoint = value;
                     case "--work-dir" -> options.workDir = Path.of(value);

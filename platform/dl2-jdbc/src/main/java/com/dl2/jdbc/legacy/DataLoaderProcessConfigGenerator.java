@@ -14,7 +14,8 @@ public final class DataLoaderProcessConfigGenerator {
     public record Target(String entity, String operation, String username,
                          String encryptedPassword, Path encryptionKeyFile,
                          String externalIdField, String mappingFile, String endpoint,
-                         Path statusDir) {
+                         Path statusDir, SalesforceAuthMode authMode,
+                         int oauthTimeoutSeconds) {
     }
 
     public record FilesResult(Path databaseConf, Path processConf) {
@@ -37,15 +38,21 @@ public final class DataLoaderProcessConfigGenerator {
         require(target.entity(), "entity");
         require(target.operation(), "operation");
         require(target.username(), "username");
-        require(target.encryptedPassword(), "encryptedPassword");
-        if (target.encryptionKeyFile() == null) {
-            throw new IllegalArgumentException("encryptionKeyFile is required");
+        if (target.authMode() == null) {
+            throw new IllegalArgumentException("authMode is required");
+        }
+        boolean oauth = target.authMode() == SalesforceAuthMode.OAUTH;
+        if (!oauth) {
+            require(target.encryptedPassword(), "encryptedPassword");
+            if (target.encryptionKeyFile() == null) {
+                throw new IllegalArgumentException("encryptionKeyFile is required");
+            }
         }
         String endpoint = target.endpoint() == null || target.endpoint().isBlank()
                 ? "https://login.salesforce.com" : target.endpoint();
         String environment = endpoint.contains("test.salesforce.com") ? "Sandbox" : "Production";
         String mapping = target.mappingFile() == null ? "" : target.mappingFile();
-        StringBuilder xml = new StringBuilder(1280);
+        StringBuilder xml = new StringBuilder(1600);
         xml.append("<!DOCTYPE beans PUBLIC \"-//SPRING//DTD BEAN 2.0//EN\" ")
                 .append("\"http://www.springframework.org/dtd/spring-beans-2.0.dtd\">\n")
                 .append("<beans>\n")
@@ -58,26 +65,38 @@ public final class DataLoaderProcessConfigGenerator {
                 .append("      <entry key=\"sfdc.entity\" value=\"")
                 .append(escape(target.entity())).append("\"/>\n")
                 .append("      <entry key=\"sfdc.username\" value=\"")
-                .append(escape(target.username())).append("\"/>\n")
-                .append("      <entry key=\"sfdc.password\" value=\"")
-                .append(escape(target.encryptedPassword())).append("\"/>\n")
-                .append("      <entry key=\"process.encryptionKeyFile\" value=\"")
-                .append(escape(target.encryptionKeyFile().toAbsolutePath().toString())).append("\"/>\n")
-                .append("      <entry key=\"sfdc.endpoint\" value=\"")
+                .append(escape(target.username())).append("\"/>\n");
+        if (!oauth) {
+            xml.append("      <entry key=\"sfdc.password\" value=\"")
+                    .append(escape(target.encryptedPassword())).append("\"/>\n")
+                    .append("      <entry key=\"process.encryptionKeyFile\" value=\"")
+                    .append(escape(target.encryptionKeyFile().toAbsolutePath().toString())).append("\"/>\n");
+        }
+        xml.append("      <entry key=\"sfdc.endpoint\" value=\"")
                 .append(escape(endpoint)).append("\"/>\n")
                 .append("      <entry key=\"sfdc.endpoint.")
                 .append(environment).append("\" value=\"")
                 .append(escape(endpoint)).append("\"/>\n")
                 .append("      <entry key=\"sfdc.oauth.environment\" value=\"")
-                .append(environment).append("\"/>\n")
-                .append("      <entry key=\"dataAccess.type\" value=\"databaseRead\"/>\n")
+                .append(environment).append("\"/>\n");
+        if (oauth) {
+            int timeout = target.oauthTimeoutSeconds() > 0 ? target.oauthTimeoutSeconds() : 300;
+            xml.append("      <entry key=\"sfdc.oauth.useExternalClientApp\" value=\"false\"/>\n")
+                    .append("      <entry key=\"sfdc.oauth.pkce.port\" value=\"7171\"/>\n")
+                    .append("      <entry key=\"sfdc.oauth.timeout.seconds\" value=\"")
+                    .append(timeout).append("\"/>\n")
+                    .append("      <entry key=\"sfdc.oauth.")
+                    .append(environment)
+                    .append(".partner.clientid\" value=\"DataLoaderPartnerUI/\"/>\n");
+        }
+        xml.append("      <entry key=\"dataAccess.type\" value=\"databaseRead\"/>\n")
                 .append("      <entry key=\"dataAccess.name\" value=\"dl2Source\"/>\n");
         if (target.externalIdField() != null && !target.externalIdField().isBlank()) {
             xml.append("      <entry key=\"sfdc.externalIdField\" value=\"")
                     .append(escape(target.externalIdField())).append("\"/>\n");
         }
         if (target.statusDir() != null) {
-            xml.append("      <entry key=\"process.outputStatusDir\" value=\"")
+            xml.append("      <entry key=\"process.statusOutputDirectory\" value=\"")
                     .append(escape(target.statusDir().toAbsolutePath().toString())).append("\"/>\n");
         }
         if (!mapping.isBlank()) {
