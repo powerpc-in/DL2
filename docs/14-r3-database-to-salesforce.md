@@ -1,7 +1,7 @@
 # 14 — R3: Database-to-Salesforce Execution
 
-**Status:** Execution path implemented and exercised to the Salesforce authentication boundary  
-**Live Salesforce success:** **Pending — no sandbox credentials were available**  
+**Status:** OAuth live acceptance completed; see [15 — R3 live OAuth acceptance](15-r3-live-acceptance.md)  
+**Live Salesforce success:** **PASS — 3 upserted, 3 idempotent updates, 1 rejected row**  
 **Date:** 2026-12-08
 
 ---

@@ -46,11 +46,11 @@ VALUES
 Source query:
 
 ```sql
-SELECT external_id AS External_ID__c,
-       name        AS Name,
-       test_name   AS Test_Name__c,
-       test_amount AS Test_Amount__c,
-       test_active AS Test_Active__c
+SELECT external_id AS EXTERNAL_ID__C,
+       name        AS NAME,
+       test_name   AS TEST_NAME__C,
+       test_amount AS TEST_AMOUNT__C,
+       test_active AS TEST_ACTIVE__C
 FROM dl2_migration_test
 ORDER BY external_id
 ```
@@ -61,34 +61,35 @@ Use `DL2_Migration_Test__c.sdl` from this directory.
 
 ## Migration
 
+OAuth mode uses Data Loader's interactive PKCE browser flow. No Salesforce
+password or token is written to the environment or configuration.
+
 ```powershell
 $env:DL2_DB_PASSWORD='<db-password>'
-$env:DL2_SFDC_USERNAME='<developer-edition-username>'
-$env:DL2_SFDC_PASSWORD='<developer-edition-password>'
-# Only if the org requires a security token:
-# $env:DL2_SFDC_SECURITY_TOKEN='<security-token>'
-$env:DL2_SFDC_KEY_FILE="$env:USERPROFILE\.dataloader\dataLoader.key"
 
 java -cp "<classpath>" com.dl2.jdbc.cli.DatabaseToSalesforceCommand `
   --dialect mysql --host 127.0.0.1 --port 3307 --database dl2_demo `
   --db-user dl2 `
-  --query "SELECT external_id AS External_ID__c, name AS Name, test_name AS Test_Name__c, test_amount AS Test_Amount__c, test_active AS Test_Active__c FROM dl2_migration_test ORDER BY external_id" `
+  --query "SELECT external_id AS EXTERNAL_ID__C, name AS NAME, test_name AS TEST_NAME__C, test_amount AS TEST_AMOUNT__C, test_active AS TEST_ACTIVE__C FROM dl2_migration_test ORDER BY external_id" `
   --entity DL2_Migration_Test__c `
   --operation upsert `
   --external-id-field External_ID__c `
   --mapping-file .\examples\r3\DL2_Migration_Test__c.sdl `
-  --sfdc-username $env:DL2_SFDC_USERNAME `
+  --sfdc-username pulkit@conamtechnologies.com `
   --sfdc-endpoint https://login.salesforce.com `
+  --auth oauth `
   --work-dir .\work\r3-live
 ```
+
+A browser opens for Salesforce login and authorization. Complete it locally;
+the command waits for the loopback callback.
 
 ## Independent verification
 
 With the Salesforce CLI authenticated to the same org:
 
 ```powershell
-sf org login web --alias dl2dev --instance-url https://login.salesforce.com
-sf data query --target-org dl2dev --query "SELECT Id, Name, External_ID__c, Test_Name__c, Test_Amount__c, Test_Active__c FROM DL2_Migration_Test__c ORDER BY External_ID__c"
+sf data query --target-org PowerPC-DevOrg --query "SELECT Id, Name, External_ID__c, Test_Name__c, Test_Amount__c, Test_Active__c FROM DL2_Migration_Test__c ORDER BY External_ID__c"
 ```
 
 Verify the three rows, run the migration again to test idempotency, then change

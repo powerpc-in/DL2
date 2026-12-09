@@ -1,0 +1,2 @@
+"EXTERNAL_ID__C","NAME","TEST_NAME__C","TEST_AMOUNT__C","TEST_ACTIVE__C","ERROR"
+"DL2-R3-BAD3","Bad Amount","Invalid Amount","999999999999999999999999999999.99","true","Test Amount: value outside of valid range on numeric field: 999999999999999999999999999999.99"

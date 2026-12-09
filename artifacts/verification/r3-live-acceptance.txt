@@ -1,0 +1,106 @@
+DL2 R3 — live OAuth acceptance
+================================
+Date: 2026-12-09
+Developer Edition org: PowerPC-DevOrg
+Username: pulkit@conamtechnologies.com
+Org ID: 00D28000001J656EAC
+Login endpoint: https://login.salesforce.com
+Database: MariaDB 11.4.5, dl2_demo.dl2_migration_test
+
+OAuth authentication
+--------------------
+Data Loader v67 OAuth 2.0 Authorization Code + PKCE.
+Client ID: DataLoaderPartnerUI/ (built-in Data Loader client)
+Callback server: localhost:7171
+Browser: interactive Windows desktop browser
+Result:
+  Authorization code received successfully
+  OAuth tokens obtained successfully using Connected App
+  WebServer with PKCE flow completed successfully
+  Login succeeded using API 64.0, session API version 67.0
+  Read-only extract through ProcessRunner completed (0 records at that time)
+
+No password was supplied to Data Loader in OAuth mode.
+No access token, refresh token, or authorization URL was printed or committed.
+
+Initial upsert
+--------------
+Source rows: 3
+Operation: upsert
+External ID: External_ID__c
+Result: 3 successful upserts, 0 errors
+Created Salesforce records:
+  a0VNS00000hXhkf2AC  DL2-R3-001  DL2 R3 One    1250.50  true
+  a0VNS00000hXhkg2AC  DL2-R3-002  DL2 R3 Two     875.25  false
+  a0VNS00000hXhkh2AC  DL2-R3-003  DL2 R3 Three   430.00  true
+
+Idempotency
+-----------
+Same 3 source rows, same external IDs.
+Result: 3 successful upserts, 0 errors.
+Success file status: Item Updated.
+Salesforce record IDs remained:
+  a0VNS00000hXhkf2AC
+  a0VNS00000hXhkg2AC
+  a0VNS00000hXhkh2AC
+Salesforce total: 3; no duplicates.
+
+Update
+------
+Changed MariaDB row DL2-R3-002:
+  name = DL2 R3 Two Updated
+  test_name = Beta Updated
+  test_amount = 999.99
+Result: 3 successful upserts, 0 errors.
+Salesforce record under external ID DL2-R3-002 was updated in place:
+  same Id a0VNS00000hXhkg2AC
+  Name = DL2 R3 Two Updated
+  Test_Name__c = Beta Updated
+  Test_Amount__c = 999.99
+
+Rejected record
+---------------
+Added one invalid source row:
+  DL2-R3-BAD3, Test_Amount__c = 999999999999999999999999999999.99
+Result: 3 successful upserts, 1 error.
+Salesforce error:
+  NUMBER_OUTSIDE_VALID_RANGE
+  Test Amount: value outside of valid range on numeric field:
+  999999999999999999999999999999.99
+Valid rows were still processed.
+Final Salesforce total: 3.
+Bad source row removed from MariaDB after the test.
+
+Test-development notes
+----------------------
+Two earlier invalid-row attempts were not actually rejected by Data Loader:
+- NULL Test_Active__c was converted to false.
+- A 120-character Name was truncated to the 80-character field.
+Those records were deleted from Salesforce immediately, and the final
+acceptance test used an out-of-range currency value that Salesforce rejected.
+
+Output files
+------------
+Run status directories under work/r3-live-* contained timestamped success and
+error CSVs. Sanitized copies are stored under:
+
+  artifacts/verification/r3-live/
+    initial-success.csv
+    initial-error.csv
+    idempotent-success.csv
+    idempotent-error.csv
+    updated-success.csv
+    updated-error.csv
+    rejected-success.csv
+    rejected-error.csv
+
+Security / cleanup
+------------------
+- process-conf.xml contains OAuth settings but no password/token.
+- Scan of run logs, process configs, and config.properties:
+    access_token / refresh_token / oauth.accesstoken / oauth.refreshtoken = 0 matches
+- Generated database-conf.xml files were deleted by the command; no generated
+  database-conf.xml remained under the R3 run directories.
+- Local DB password was supplied via DL2_DB_PASSWORD and never committed.
+- No Salesforce CLI token was read or injected.
+- NYCT-UAT was not accessed.
