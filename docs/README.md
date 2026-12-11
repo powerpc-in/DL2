@@ -70,6 +70,10 @@
     Existing `DatabaseWriter` reverse path, CLI, mapping, insert/update
     semantics, live MariaDB evidence, and dialect limitations.
 
+18. **[17 — R5 multi-RDBMS validation](17-r5-multi-rdbms-validation.md)**  
+    MariaDB regression, PostgreSQL live reader/writer evidence, native boolean
+    limitation, and pending SQL Server/Snowflake validation.
+
 ---
 
 ## Bottom line

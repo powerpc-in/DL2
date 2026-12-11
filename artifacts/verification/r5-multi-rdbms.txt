@@ -1,0 +1,70 @@
+DL2 R5 — Multi-RDBMS validation evidence
+========================================
+Date: 2026-12-11
+Starting main: 53658704486a6d7ab74f1f94e8feef1c2073bd87
+Branch: feature/r5-multi-rdbms-validation (not merged)
+
+Live RDBMS environments
+-----------------------
+MariaDB 11.4.5 (existing R3/R4 reference), driver 3.5.11.
+PostgreSQL 18.6, isolated local cluster on 127.0.0.1:5433, existing dl2 role,
+trust auth for the isolated test cluster. Installed PostgreSQL service auth was
+not changed.
+SQL Server: no server/LocalDB/sqlcmd/available Docker daemon.
+Snowflake: no account or credentials.
+
+MariaDB regression
+------------------
+R3 database-to-Salesforce and R4 Salesforce-to-database were previously live
+accepted. R5 did not change their production code.
+R5 full reactor with MariaDB and PostgreSQL running:
+  JDBC module: 21 tests, 0 failures, 0 errors, 0 skipped
+  Full reactor: 36 tests, 0 failures, 0 errors, 0 skipped
+
+PostgreSQL read
+---------------
+PostgresLegacyReaderTest PASS.
+Fixture dl2_r5_source:
+  text, NUMERIC(16,2), BOOLEAN, DATE, TIMESTAMP.
+JDBC URL: jdbc:postgresql://127.0.0.1:5433/dl2_demo
+Schema: public.
+
+PostgreSQL write
+----------------
+PostgresWriteIntegrationTest PASS through existing DatabaseWriter.
+Generated DatabaseConfig/SqlConfig inserted one row, rejected a duplicate
+primary key, rolled back the failed batch, and preserved row count 1.
+Target table was dropped after the test.
+
+PostgreSQL native BOOLEAN defect
+--------------------------------
+Attempting a native BOOLEAN target produced:
+  ERROR: column "test_active" is of type boolean but expression is of type
+  character varying
+Cause: upstream DatabaseWriter passes Salesforce checkbox values as lowercase
+text. Supported workaround: target VARCHAR(5) for Test_Active__c. This is not a
+custom conversion patch.
+
+PostgreSQL Salesforce directions
+--------------------------------
+DatabaseToSalesforceCommand was launched with the PG source query and native
+Data Loader OAuth. Browser authorization callback did not complete before the
+session was stopped. No R5 PG records were created. PostgreSQL DB -> Salesforce
+and Salesforce -> PostgreSQL are therefore PENDING, not passed.
+
+SQL Server
+----------
+Driver class and URL generation are unit-tested. No live connectivity, metadata,
+type conversion, or migration direction was possible. PENDING.
+
+Snowflake
+---------
+Driver class and URL/context generation are unit-tested. No live account,
+authentication, metadata, type conversion, or migration direction was possible.
+PENDING.
+
+Security
+--------
+No credentials, access tokens, refresh tokens, or authorization URLs committed.
+Generated database-conf.xml files are transient and deleted by the CLI.
+No NYCT-UAT access.
